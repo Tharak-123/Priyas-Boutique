@@ -23,8 +23,8 @@ export function CartDrawer() {
   return (
     <AnimatePresence>
       {open && (
-        <motion.div className="fixed inset-0 z-[85] flex justify-end" initial="hidden" animate="show" exit="hidden">
-          <motion.div className="absolute inset-0 bg-obsidian/50 backdrop-blur-[2px]" onClick={() => setOpen(false)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} />
+        <motion.div className="fixed inset-0 z-50 flex justify-end" initial="hidden" animate="show" exit="hidden">
+          <motion.div className="absolute inset-0 z-40 bg-[#1A090C]/60 backdrop-blur-sm" onClick={() => setOpen(false)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} />
 
           <motion.aside
             role="dialog"
@@ -33,7 +33,7 @@ export function CartDrawer() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={spring.sheet}
-            className="glass-strong relative flex h-full w-full max-w-md flex-col border-l hairline"
+            className="relative z-50 flex h-full w-full max-w-md flex-col border-l border-[#2D1216]/10 bg-[#FDF9F0] text-[#2D1216] shadow-2xl"
           >
             <header className="flex items-center gap-3 border-b hairline px-5 py-4">
               <div>
@@ -133,7 +133,7 @@ export function CartDrawer() {
             </div>
 
             {lines.length > 0 && (
-              <footer className="border-t hairline bg-surface px-5 py-4">
+              <footer className="shrink-0 border-t border-[#2D1216]/10 bg-[#FDF9F0] px-5 py-4">
                 {couponCode ? (
                   <div className="mb-3 flex items-center justify-between rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-[13px]">
                     <span className="font-semibold text-emerald-700 dark:text-emerald-400">{couponCode} · −{inr(totals.discount)}</span>
@@ -174,6 +174,7 @@ export function CartDrawer() {
                   {totals.discount > 0 && <Row label={`Coupon ${couponCode}`} value={`−${inr(totals.discount)}`} tone="emerald" />}
                   <Row label={`GST (${Math.round(CONFIG.gst_rate * 100)}%)`} value={inr(totals.gst)} />
                   <Row label="Shipping" value={totals.shipping === 0 ? "Free" : inr(totals.shipping)} tone={totals.shipping === 0 ? "emerald" : undefined} />
+                  <Row label="App maintenance" value={inr(totals.maintenance_fee)} />
                   <div className="flex justify-between border-t hairline pt-2 text-[17px] font-semibold ink">
                     <dt>Total</dt>
                     <dd>{inr(totals.total)}</dd>

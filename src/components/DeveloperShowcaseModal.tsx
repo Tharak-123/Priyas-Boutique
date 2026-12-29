@@ -70,8 +70,8 @@ export function DeveloperShowcaseModal({ open, onClose }: Props) {
   return (
     <AnimatePresence>
       {open && (
-        <motion.div className="fixed inset-0 z-[100] grid place-items-end overflow-y-auto sm:place-items-center sm:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-          <motion.div className="absolute inset-0 bg-[#141010]/60 backdrop-blur-sm" onClick={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} />
+        <motion.div className="fixed inset-0 z-50 grid place-items-end overflow-y-auto sm:place-items-center sm:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+          <motion.div className="absolute inset-0 z-40 bg-[#1A090C]/60 backdrop-blur-sm" onClick={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} />
 
           <motion.section
             role="dialog"
@@ -81,7 +81,7 @@ export function DeveloperShowcaseModal({ open, onClose }: Props) {
             animate={{ y: 0, scale: 1, opacity: 1 }}
             exit={{ y: 36, scale: 0.97, opacity: 0 }}
             transition={spring.sheet}
-            className="glass-deep relative w-full max-w-lg overflow-hidden rounded-t-[2rem] border hairline shadow-lift sm:rounded-[2rem]"
+            className="relative z-50 w-full max-w-lg overflow-hidden rounded-t-[2rem] border border-[#2D1216]/10 bg-[#FDF9F0] text-[#2D1216] shadow-2xl sm:rounded-[2rem]"
           >
             {/* ambient gold orb */}
             <motion.span

@@ -134,11 +134,12 @@ function Boot({ label = "Opening the showroom" }: { label?: string }) {
 }
 
 function Shell() {
-  const { route, ready } = useApp();
+  const { route, ready, shopConfig } = useApp();
   const [query, setQuery] = useState("");
   const openStore = () => (window as unknown as { __openStore?: () => void }).__openStore?.();
 
   const isShowroom = route.name === "storefront";
+  const offline = shopConfig.maintenance_mode && route.name !== "admin" && route.name !== "verify";
   const bare = route.name === "verify";
 
   return (
@@ -157,7 +158,7 @@ function Shell() {
               exit={{ opacity: 0, y: isShowroom ? 0 : -6 }}
               transition={spring.gentle}
             >
-              <Router />
+              {offline ? <MaintenanceScreen /> : <Router />}
             </motion.div>
           </AnimatePresence>
         )}
@@ -167,6 +168,18 @@ function Shell() {
       <CartDrawer />
       <Toasts />
       <div className="h-9" aria-hidden />
+    </div>
+  );
+}
+
+function MaintenanceScreen() {
+  return (
+    <div className="grid min-h-[72vh] place-items-center bg-[#FDF9F0] px-6 text-center text-[#2D1216]">
+      <div className="max-w-lg rounded-[2rem] border border-[#2D1216]/10 bg-[#FDF9F0] p-10 shadow-2xl">
+        <p className="eyebrow text-[#9A6F1B]">Priya’s Boutique</p>
+        <h1 className="mt-4 font-display text-[38px]">The loom is being prepared.</h1>
+        <p className="mt-3 text-[14px] leading-relaxed text-[#2D1216]/70">Our showroom is briefly offline for a careful maintenance pass. Please return shortly; your silk selection will be waiting.</p>
+      </div>
     </div>
   );
 }

@@ -5,12 +5,13 @@ from __future__ import annotations
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, status
-from sqlalchemy import select
+from fastapi.responses import Response
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.config import settings
 from app.database import get_db
-from app.models import NotificationLog, Order, OrderStatus, Product, StockReservation, TRACK_FLOW, utcnow
+from app.models import AppSetting, CommissionLedger, NotificationLog, Order, OrderStatus, Product, StockReservation, TRACK_FLOW, utcnow
 from app.schemas import (
     AdminLoginIn,
     AdminSessionOut,
@@ -21,6 +22,10 @@ from app.schemas import (
     ProductPatch,
     StatsOut,
     StatusIn,
+    CommissionDashboardOut,
+    CommissionSettlementIn,
+    MaintenanceSettingsIn,
+    MaintenanceSettingsOut,
 )
 from app.services import signing, whatsapp
 from app.services.orders import DomainError, stats as compute_stats, transition
@@ -40,7 +45,7 @@ def require_admin(authorization: Annotated[str | None, Header(alias="Authorizati
     lowered = scheme.lower()
     if lowered == "bearer":
         ok, subject = signing.read_jwt(token)
-        if ok and subject == "admin":
+        if ok and subject in {"owner", "developer_admin", "admin"}:
             return subject
     if lowered == "basic":
         import base64
@@ -50,23 +55,106 @@ def require_admin(authorization: Annotated[str | None, Header(alias="Authorizati
         except Exception:
             decoded = ""
         user, _, password = decoded.partition(":")
-        if user == "admin" and signing.check_admin_password(password):
-            return "admin"
+        if user in {"admin", "owner", "developer_admin"} and signing.check_admin_password(password):
+            return "owner" if user in {"admin", "owner"} else "developer_admin"
     raise HTTPException(
         status.HTTP_401_UNAUTHORIZED, "Invalid or expired admin session.",
         headers={"WWW-Authenticate": "Bearer"},
     )
 
 
+def require_maintenance_role(actor: str = Depends(require_admin)) -> str:
+    if actor not in {"owner", "developer_admin", "admin"}:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Maintenance controls require owner or developer admin access.")
+    return actor
+
+
 @router.post("/login", response_model=AdminSessionOut)
 def login(payload: AdminLoginIn) -> AdminSessionOut:
-    if not signing.check_admin_password(payload.password):
+    valid = (
+        payload.role == "owner" and signing.check_admin_password(payload.password)
+    ) or (payload.role == "developer_admin" and payload.password == settings.developer_admin_password)
+    if not valid:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Wrong password.")
     return AdminSessionOut(
-        token=signing.issue_jwt("admin"),
+        token=signing.issue_jwt(payload.role),
         expires_in=settings.jwt_ttl,
         mode="live" if settings.whatsapp_live_mode else "demo",
+        role=payload.role,
     )
+
+
+def _maintenance_settings(db: Session) -> MaintenanceSettingsOut:
+    fee = db.get(AppSetting, "maintenance_fee_per_order")
+    mode = db.get(AppSetting, "maintenance_mode")
+    return MaintenanceSettingsOut(
+        maintenance_fee_per_order=float(fee.value) if fee else 12.0,
+        maintenance_mode=(mode.value.lower() == "true") if mode else False,
+    )
+
+
+@router.get("/maintenance", response_model=CommissionDashboardOut)
+def commission_dashboard(
+    _actor: str = Depends(require_maintenance_role), db: Session = Depends(get_db)
+) -> CommissionDashboardOut:
+    ledger = db.scalars(select(CommissionLedger).order_by(CommissionLedger.created_at.desc())).all()
+    return CommissionDashboardOut(
+        total_orders=db.scalar(select(func.count(Order.id))) or 0,
+        total_commission=round(sum(row.amount for row in ledger), 2),
+        pending_dues=round(sum(row.amount for row in ledger if row.payment_status == "pending"), 2),
+        settled_amount=round(sum(row.amount for row in ledger if row.payment_status == "settled"), 2),
+        ledger=ledger,
+        settings=_maintenance_settings(db),
+    )
+
+
+@router.patch("/maintenance/settings", response_model=MaintenanceSettingsOut)
+def update_maintenance_settings(
+    payload: MaintenanceSettingsIn,
+    _actor: str = Depends(require_maintenance_role),
+    db: Session = Depends(get_db),
+) -> MaintenanceSettingsOut:
+    if payload.maintenance_fee_per_order is not None:
+        row = db.get(AppSetting, "maintenance_fee_per_order") or AppSetting(key="maintenance_fee_per_order", value="12")
+        row.value = f"{payload.maintenance_fee_per_order:.2f}"
+        db.add(row)
+    if payload.maintenance_mode is not None:
+        row = db.get(AppSetting, "maintenance_mode") or AppSetting(key="maintenance_mode", value="false")
+        row.value = str(payload.maintenance_mode).lower()
+        db.add(row)
+    db.commit()
+    return _maintenance_settings(db)
+
+
+@router.patch("/maintenance/ledger/{ledger_id}/settle", response_model=CommissionDashboardOut)
+def settle_commission(
+    ledger_id: int,
+    payload: CommissionSettlementIn,
+    _actor: str = Depends(require_maintenance_role),
+    db: Session = Depends(get_db),
+) -> CommissionDashboardOut:
+    row = db.get(CommissionLedger, ledger_id)
+    if row is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Commission entry not found")
+    row.payment_status = "settled"
+    row.settlement_utr = payload.settlement_utr.strip().upper()
+    row.settled_at = utcnow()
+    db.commit()
+    return commission_dashboard(_actor=_actor, db=db)
+
+
+@router.get("/maintenance/ledger.csv")
+def export_commission_csv(
+    _actor: str = Depends(require_maintenance_role), db: Session = Depends(get_db)
+) -> Response:
+    import csv
+    from io import StringIO
+    output = StringIO()
+    writer = csv.writer(output)
+    writer.writerow(["id", "order_id", "amount", "payment_status", "settlement_utr", "created_at", "settled_at"])
+    for row in db.scalars(select(CommissionLedger).order_by(CommissionLedger.created_at.desc())).all():
+        writer.writerow([row.id, row.order_id, row.amount, row.payment_status, row.settlement_utr, row.created_at.isoformat(), row.settled_at.isoformat() if row.settled_at else ""])
+    return Response(output.getvalue(), media_type="text/csv", headers={"Content-Disposition": "attachment; filename=commission-ledger.csv"})
 
 
 @router.get("/orders", response_model=list[OrderOut])

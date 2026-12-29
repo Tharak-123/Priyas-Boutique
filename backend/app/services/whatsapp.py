@@ -87,6 +87,7 @@ def owner_alert_message(order: Order, verify_url: str, minutes: int) -> str:
         f"GST {_inr(order.gst)}  ·  Shipping "
         + ("FREE" if order.shipping == 0 else _inr(order.shipping)),
         (f"Coupon {order.coupon_code} −{_inr(order.discount)}\n" if order.discount else ""),
+        f"App maintenance {_inr(order.maintenance_fee)}",
         f"*AMOUNT EXPECTED: {_inr(order.total)}*",
         "",
         "*📲 Payment*",
@@ -120,6 +121,7 @@ def customer_message(order: Order, status: str, reason: str = "", courier: str =
             "",
             items,
             "",
+            f"App maintenance: {_inr(order.maintenance_fee)}",
             f"*Total payable:* {_inr(order.total)}",
             f"Payment: {order.payment_method.upper()}"
             + (f" · UTR {order.utr}" if order.utr else ""),

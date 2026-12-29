@@ -13,6 +13,7 @@ import { CONFIG, normalizeProduct } from "@/data/catalog";
 import type {
   Category,
   Coupon,
+  CommissionDashboard,
   Customer,
   Editorial,
   Facets,
@@ -319,12 +320,12 @@ export function subscribeToOrder(orderId: string, onEvent: (event: string, data:
 // --------------------------------------------------------------------------- #
 // Admin
 // --------------------------------------------------------------------------- #
-export const adminLogin = async (password: string) => {
+export const adminLogin = async (password: string, role: "owner" | "developer_admin" = "owner") => {
   if (mode === "remote") {
     try {
       const session = await request<{ token: string }>("/admin/login", {
         method: "POST",
-        body: JSON.stringify({ password }),
+        body: JSON.stringify({ password, role }),
       });
       adminToken = session.token;
       return session;
@@ -368,6 +369,21 @@ export const adminNotifications = (orderId = "", audience = "") =>
 
 export const adminReservations = () =>
   either(() => request<ReturnType<typeof local.adminReservations>>("/admin/reservations"), () => local.adminReservations());
+
+export const adminMaintenance = () =>
+  either(() => request<CommissionDashboard>("/admin/maintenance"), () => local.adminMaintenance());
+
+export const adminUpdateMaintenance = (payload: { maintenance_fee_per_order?: number; maintenance_mode?: boolean }) =>
+  either(
+    () => request<CommissionDashboard["settings"]>("/admin/maintenance/settings", { method: "PATCH", body: JSON.stringify(payload) }),
+    () => local.adminUpdateMaintenance(payload),
+  );
+
+export const adminSettleCommission = (id: number, settlement_utr = "") =>
+  either(
+    () => request<CommissionDashboard>(`/admin/maintenance/ledger/${id}/settle`, { method: "PATCH", body: JSON.stringify({ settlement_utr }) }),
+    () => local.adminSettleCommission(id, settlement_utr),
+  );
 
 export const adminResendAlert = (id: string) =>
   either(

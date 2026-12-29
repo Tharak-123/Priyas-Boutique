@@ -3,7 +3,7 @@
 from collections.abc import Iterator
 from contextlib import contextmanager
 
-from sqlalchemy import create_engine, event
+from sqlalchemy import create_engine, event, inspect, text
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from app.config import settings
@@ -82,6 +82,18 @@ def init_db(database_url: str | None = None) -> None:
             cursor.close()
 
     Base.metadata.create_all(bind=target)
+    # ``create_all`` does not add columns to an existing local SQLite database.
+    # Keep the single-file development database upgradeable without requiring a
+    # migration runner, while production databases get the normal DDL above.
+    if target.url.get_backend_name() == "sqlite":
+        with target.begin() as connection:
+            columns = {column["name"] for column in inspect(target).get_columns("orders")}
+            if "maintenance_fee" not in columns:
+                connection.execute(text("ALTER TABLE orders ADD COLUMN maintenance_fee FLOAT DEFAULT 12.0"))
+            connection.execute(text("INSERT OR IGNORE INTO app_settings (key, value) VALUES ('maintenance_fee_per_order', '12'), ('maintenance_mode', 'false')"))
+    else:
+        with target.begin() as connection:
+            connection.execute(text("INSERT INTO app_settings (key, value) VALUES ('maintenance_fee_per_order', '12'), ('maintenance_mode', 'false') ON CONFLICT (key) DO NOTHING"))
 
 
 def db_backend(database_url: str | None = None) -> str:

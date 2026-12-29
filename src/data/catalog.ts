@@ -129,6 +129,8 @@ export const CONFIG: ShopConfig = {
   free_shipping_above: 2500,
   flat_shipping: 99,
   fall_pico_charge: 250,
+  maintenance_fee_per_order: 12,
+  maintenance_mode: false,
   reservation_ttl: 600,
   bespoke_sku: BESPOKE_SKU,
   categories: CATEGORIES,

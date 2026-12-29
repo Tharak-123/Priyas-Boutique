@@ -33,8 +33,8 @@ export function StoreDrawer({ open, onClose }: { open: boolean; onClose: () => v
   return (
     <AnimatePresence>
       {open && (
-        <motion.div className="fixed inset-0 z-[96] grid place-items-end sm:place-items-center sm:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-          <div className="absolute inset-0 bg-[#141010]/60 backdrop-blur-sm" onClick={onClose} />
+        <motion.div className="fixed inset-0 z-50 grid place-items-end sm:place-items-center sm:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+          <div className="absolute inset-0 z-40 bg-[#1A090C]/60 backdrop-blur-sm" onClick={onClose} />
 
           <motion.aside
             role="dialog"
@@ -44,7 +44,7 @@ export function StoreDrawer({ open, onClose }: { open: boolean; onClose: () => v
             animate={{ y: 0, scale: 1, opacity: 1 }}
             exit={{ y: reducedY, scale: 0.97, opacity: 0 }}
             transition={spring.sheet}
-            className="glass-deep relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-t-[2rem] border hairline shadow-lift sm:rounded-[2rem]"
+            className="relative z-50 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-t-[2rem] border border-[#2D1216]/10 bg-[#FDF9F0] text-[#2D1216] shadow-2xl sm:rounded-[2rem]"
           >
             <header className="flex items-start gap-3 border-b hairline p-5">
               <BrandLogo size={44} variant="maroon" />

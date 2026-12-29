@@ -38,6 +38,7 @@ import type {
   VerifyActionResponse,
   VerifyPreview,
 } from "@/types";
+import type { CommissionDashboard } from "@/types";
 
 const STORE_KEY = "pb.server.v3";
 export const RESERVATION_TTL = CONFIG.reservation_ttl;
@@ -302,6 +303,7 @@ export function price(lines: Array<Omit<CartLine, "key">>, couponCode = "") {
   const taxable = Math.max(0, subtotal + addons - discount);
   const gst = +(taxable * CONFIG.gst_rate).toFixed(2);
   const shipping = taxable >= CONFIG.free_shipping_above ? 0 : CONFIG.flat_shipping;
+  const maintenance_fee = lines.length ? CONFIG.maintenance_fee_per_order : 0;
   return {
     lines: resolved,
     subtotal: +subtotal.toFixed(2),
@@ -309,7 +311,8 @@ export function price(lines: Array<Omit<CartLine, "key">>, couponCode = "") {
     gst,
     shipping,
     discount: +discount.toFixed(2),
-    total: +(taxable + gst + shipping).toFixed(2),
+    maintenance_fee,
+    total: +(taxable + gst + shipping + maintenance_fee).toFixed(2),
     coupon_code: appliedCoupon,
   };
 }
@@ -467,6 +470,7 @@ export function createReservation(lines: Array<Omit<CartLine, "key">>, couponCod
     gst: priced.gst,
     shipping: priced.shipping,
     discount: priced.discount,
+    maintenance_fee: priced.maintenance_fee,
     total: priced.total,
     lines: priced.lines as unknown as Array<Record<string, unknown>>,
     upi_link: upiLink(priced.total, id, `Boutique hold ${id}`),
@@ -486,6 +490,7 @@ export function readReservation(id: string): Reservation {
     gst: 0,
     shipping: 0,
     discount: 0,
+    maintenance_fee: CONFIG.maintenance_fee_per_order,
     total: row.amount,
     lines: row.lines as unknown as Array<Record<string, unknown>>,
     upi_link: upiLink(row.amount, row.id),
@@ -540,6 +545,7 @@ function logMessage(order: Order, audience: "owner" | "customer", template: stri
       "",
       `Subtotal ₹${order.subtotal.toLocaleString("en-IN")}${order.addons ? ` · Add-ons ₹${order.addons}` : ""}`,
       `GST ₹${order.gst} · Shipping ${order.shipping ? "₹" + order.shipping : "FREE"}`,
+      `App maintenance ₹${order.maintenance_fee}`,
       order.discount ? `Coupon ${order.coupon_code} −₹${order.discount}` : "",
       `AMOUNT EXPECTED: ₹${order.total.toLocaleString("en-IN")}`,
       "",
@@ -661,6 +667,7 @@ export async function checkout(input: CheckoutInput): Promise<OrderCreated> {
     gst: priced.gst,
     shipping: priced.shipping,
     discount: priced.discount,
+    maintenance_fee: priced.maintenance_fee,
     total: priced.total,
     created_at: nowISO(),
     updated_at: nowISO(),
@@ -944,6 +951,47 @@ export function adminStats(): Stats {
   };
 }
 
+export function adminMaintenance(): CommissionDashboard {
+  const fee = Number(localStorage.getItem("pb.maintenance_fee") ?? CONFIG.maintenance_fee_per_order);
+  const mode = localStorage.getItem("pb.maintenance_mode") === "true";
+  const ledger = state.orders.map((order, index) => ({
+    id: index + 1,
+    order_id: order.id,
+    amount: order.maintenance_fee ?? fee,
+    payment_status: "pending" as const,
+    settlement_utr: "",
+    created_at: order.created_at,
+    settled_at: null,
+  }));
+  return {
+    total_orders: state.orders.length,
+    total_commission: ledger.reduce((sum, row) => sum + row.amount, 0),
+    pending_dues: ledger.reduce((sum, row) => sum + row.amount, 0),
+    settled_amount: 0,
+    ledger,
+    settings: { maintenance_fee_per_order: fee, maintenance_mode: mode },
+  };
+}
+
+export function adminUpdateMaintenance(payload: { maintenance_fee_per_order?: number; maintenance_mode?: boolean }) {
+  if (payload.maintenance_fee_per_order != null) localStorage.setItem("pb.maintenance_fee", String(payload.maintenance_fee_per_order));
+  if (payload.maintenance_mode != null) localStorage.setItem("pb.maintenance_mode", String(payload.maintenance_mode));
+  return adminMaintenance().settings;
+}
+
+export function adminSettleCommission(id: number, settlement_utr = ""): CommissionDashboard {
+  const dashboard = adminMaintenance();
+  const row = dashboard.ledger.find((item) => item.id === id);
+  if (row) {
+    row.payment_status = "settled";
+    row.settlement_utr = settlement_utr.toUpperCase();
+    row.settled_at = nowISO();
+  }
+  dashboard.pending_dues = dashboard.ledger.filter((item) => item.payment_status === "pending").reduce((sum, item) => sum + item.amount, 0);
+  dashboard.settled_amount = dashboard.ledger.filter((item) => item.payment_status === "settled").reduce((sum, item) => sum + item.amount, 0);
+  return dashboard;
+}
+
 export function adminNotifications(orderId = "", audience = ""): NotificationLog[] {
   return state.logs.filter(
     (log) => (!orderId || log.order_id === orderId.toUpperCase()) && (!audience || log.audience === audience),
@@ -1016,6 +1064,7 @@ export function demoSeedOrders(): Order[] {
       gst: priced.gst,
       shipping: priced.shipping,
       discount: priced.discount,
+      maintenance_fee: priced.maintenance_fee,
       total: priced.total,
       created_at: created,
       updated_at: created,

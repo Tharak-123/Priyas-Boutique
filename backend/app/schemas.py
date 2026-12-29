@@ -195,6 +195,7 @@ class ReservationOut(BaseModel):
     gst: float
     shipping: float
     discount: float
+    maintenance_fee: float
     total: float
     lines: list[dict[str, Any]]
     upi_link: str
@@ -304,6 +305,7 @@ class OrderOut(BaseModel):
     gst: float
     shipping: float
     discount: float
+    maintenance_fee: float
     total: float
     created_at: datetime
     updated_at: datetime
@@ -383,6 +385,7 @@ class TrackingOut(BaseModel):
 # --------------------------------------------------------------------------- #
 class AdminLoginIn(BaseModel):
     password: str
+    role: Literal["owner", "developer_admin"] = "owner"
 
 
 class AdminSessionOut(BaseModel):
@@ -390,6 +393,42 @@ class AdminSessionOut(BaseModel):
     token_type: str = "bearer"
     expires_in: int
     mode: str
+    role: Literal["owner", "developer_admin"] = "owner"
+
+
+class CommissionOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    order_id: str
+    amount: float
+    payment_status: Literal["pending", "settled"]
+    settlement_utr: str
+    created_at: datetime
+    settled_at: datetime | None
+
+
+class CommissionSettlementIn(BaseModel):
+    settlement_utr: str = ""
+
+
+class MaintenanceSettingsOut(BaseModel):
+    maintenance_fee_per_order: float
+    maintenance_mode: bool
+
+
+class MaintenanceSettingsIn(BaseModel):
+    maintenance_fee_per_order: float | None = Field(default=None, ge=0)
+    maintenance_mode: bool | None = None
+
+
+class CommissionDashboardOut(BaseModel):
+    total_orders: int
+    total_commission: float
+    pending_dues: float
+    settled_amount: float
+    ledger: list[CommissionOut]
+    settings: MaintenanceSettingsOut
 
 
 class StatsOut(BaseModel):

@@ -20,7 +20,7 @@ from sqlalchemy.orm import Session
 
 from app.config import settings
 from app.database import db_backend, get_db, init_db
-from app.models import Product, StockReservation, utcnow
+from app.models import AppSetting, Product, StockReservation, utcnow
 from app.routers import (
     admin,
     coupons,
@@ -181,6 +181,12 @@ def health(db: Session = Depends(get_db)) -> HealthOut:
 @app.get(f"{prefix}/config", tags=["meta"])
 def public_config() -> dict:
     """Values the storefront needs at boot — safe to expose."""
+    # Keep this endpoint dependency-free for the existing callers; the settings
+    # table is read below through a short-lived session.
+    from app.database import SessionLocal
+    with SessionLocal() as session:
+        fee_row = session.get(AppSetting, "maintenance_fee_per_order")
+        mode_row = session.get(AppSetting, "maintenance_mode")
     return {
         "merchant_name": settings.merchant_name,
         "merchant_upi_id": settings.merchant_upi_id,
@@ -195,6 +201,8 @@ def public_config() -> dict:
         "free_shipping_above": settings.free_shipping_above,
         "flat_shipping": settings.flat_shipping,
         "fall_pico_charge": settings.fall_pico_charge,
+        "maintenance_fee_per_order": float(fee_row.value) if fee_row else 12.0,
+        "maintenance_mode": mode_row.value.lower() == "true" if mode_row else False,
         "reservation_ttl": settings.reservation_ttl,
         "categories": [
             "Sarees",

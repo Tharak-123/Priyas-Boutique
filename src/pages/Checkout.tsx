@@ -373,6 +373,7 @@ export function Checkout() {
               {totals.discount > 0 && <Line label={`Coupon ${couponCode}`} value={`−${inr(totals.discount)}`} tone="emerald" />}
               <Line label="GST (5%)" value={inr(totals.gst)} />
               <Line label="Shipping" value={totals.shipping === 0 ? "Free" : inr(totals.shipping)} tone={totals.shipping === 0 ? "emerald" : undefined} />
+              <Line label="App maintenance" value={inr(totals.maintenance_fee)} />
               <div className="flex items-baseline justify-between border-t hairline pt-2 text-[20px] font-semibold ink">
                 <dt>Payable</dt><dd>{inr(totals.total)}</dd>
               </div>
@@ -488,6 +489,13 @@ export function OrderSuccess() {
               </li>
             ))}
           </ul>
+          <dl className="mt-4 space-y-1.5 border-t hairline pt-4 text-[13px]">
+            <Line label="Subtotal" value={inr(order.subtotal)} />
+            <Line label="GST" value={inr(order.gst)} />
+            <Line label="Shipping" value={order.shipping ? inr(order.shipping) : "Free"} />
+            <Line label="App maintenance" value={inr(order.maintenance_fee)} />
+            <div className="flex justify-between border-t hairline pt-2 text-[16px] font-semibold ink"><dt>Grand total</dt><dd>{inr(order.total)}</dd></div>
+          </dl>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             <button onClick={() => navigate({ name: "track", orderId: order.id })} className="flex items-center justify-center gap-2 rounded-full bg-maroon py-3.5 text-[13px] font-semibold text-ivory dark:bg-gold dark:text-obsidian">

@@ -24,6 +24,7 @@ def _as_out(reservation, priced: dict) -> ReservationOut:
         gst=priced["gst"],
         shipping=priced["shipping"],
         discount=priced["discount"],
+        maintenance_fee=priced["maintenance_fee"],
         total=priced["total"],
         lines=priced["lines"],
         upi_link=payments.build_upi_link(
@@ -46,7 +47,7 @@ def hold_stock(payload: ReservationIn, db: Session = Depends(get_db)) -> Reserva
 
 @router.get("/{reservation_id}", response_model=ReservationOut)
 def read_reservation(reservation_id: str, db: Session = Depends(get_db)) -> ReservationOut:
-    from app.models import StockReservation
+    from app.models import AppSetting, StockReservation
 
     sweep_expired_reservations(db)
     reservation = db.get(StockReservation, reservation_id)
@@ -61,6 +62,7 @@ def read_reservation(reservation_id: str, db: Session = Depends(get_db)) -> Rese
         gst=round(reservation.amount * settings.gst_rate, 2),
         shipping=0.0,
         discount=0.0,
+        maintenance_fee=float((db.get(AppSetting, "maintenance_fee_per_order") or AppSetting(key="maintenance_fee_per_order", value="12")).value),
         total=reservation.amount,
         lines=reservation.lines or [],
         upi_link=payments.build_upi_link(reservation.amount, reservation.id),

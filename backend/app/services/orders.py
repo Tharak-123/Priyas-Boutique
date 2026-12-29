@@ -18,6 +18,8 @@ from app.models import (
     DRAPE_CATEGORIES,
     ALL_STATUSES,
     Coupon,
+    AppSetting,
+    CommissionLedger,
     IdempotencyRecord,
     Order,
     OrderEvent,
@@ -108,7 +110,9 @@ def price_lines(db: Session, lines: list[dict[str, Any]], coupon_code: str = "")
     taxable = max(0.0, subtotal + addons - discount)
     gst = round(taxable * settings.gst_rate, 2)
     shipping = 0.0 if taxable >= settings.free_shipping_above else settings.flat_shipping
-    total = round(taxable + gst + shipping, 2)
+    setting = db.get(AppSetting, "maintenance_fee_per_order")
+    maintenance_fee = round(float(setting.value), 2) if setting else 12.0
+    total = round(taxable + gst + shipping + maintenance_fee, 2)
 
     return {
         "lines": resolved,
@@ -116,6 +120,7 @@ def price_lines(db: Session, lines: list[dict[str, Any]], coupon_code: str = "")
         "addons": round(addons, 2),
         "gst": gst,
         "shipping": round(shipping, 2),
+        "maintenance_fee": maintenance_fee,
         "discount": round(discount, 2),
         "total": total,
         "coupon_code": applied_coupon,
@@ -354,6 +359,7 @@ def create_order(
         gst=priced["gst"],
         shipping=priced["shipping"],
         discount=priced["discount"],
+        maintenance_fee=priced["maintenance_fee"],
         total=priced["total"],
         status=OrderStatus.PLACED,
         payment_method=payment_method,
@@ -398,6 +404,7 @@ def create_order(
 
     _append_event(db, order, "", OrderStatus.PLACED, "customer", "Order placed from the boutique storefront")
     db.add(order)
+    db.add(CommissionLedger(order=order, amount=priced["maintenance_fee"], payment_status="pending"))
 
     if utr:
         db.add(UtrRecord(utr=utr, order_id=order.id))

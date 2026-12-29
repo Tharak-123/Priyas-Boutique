@@ -10,7 +10,8 @@ import {
 } from "react";
 import * as api from "@/api/client";
 import { ensureTransport } from "@/api/client";
-import type { Editorial, Facets, Order, Product } from "@/types";
+import { CONFIG } from "@/data/catalog";
+import type { Editorial, Facets, Order, Product, ShopConfig } from "@/types";
 
 export type Route =
   | { name: "storefront" }
@@ -40,6 +41,7 @@ interface AppValue {
   ready: boolean;
   mode: "remote" | "local";
   products: Product[];
+  shopConfig: ShopConfig;
   facets: Facets | null;
   loading: boolean;
   refresh: () => Promise<void>;
@@ -91,6 +93,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [mode, setMode] = useState<"remote" | "local">("local");
   const [products, setProducts] = useState<Product[]>([]);
+  const [shopConfig, setShopConfig] = useState<ShopConfig>(CONFIG);
   const [facets, setFacets] = useState<Facets | null>(null);
   const [editorial, setEditorial] = useState<Editorial | null>(null);
   const [loading, setLoading] = useState(true);
@@ -129,7 +132,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     let cancelled = false;
     void (async () => {
       await ensureTransport();
-      await api.getConfig().catch(() => null);
+      const config = await api.getConfig().catch(() => null);
+      if (config) setShopConfig(config);
       await refresh();
       if (!cancelled) {
         setMode(api.getMode());
@@ -212,6 +216,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       ready,
       mode,
       products,
+      shopConfig,
       facets,
       loading,
       refresh,
@@ -236,6 +241,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       ready,
       mode,
       products,
+      shopConfig,
       facets,
       loading,
       refresh,

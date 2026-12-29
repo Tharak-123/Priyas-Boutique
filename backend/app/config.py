@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     api_prefix: str = "/api/v1"
     allowed_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
     frontend_base_url: str = "http://localhost:5173"
+    frontend_url: str = "http://localhost:5173"
 
     # Persistence
     database_url: str = "sqlite:///./priyas_boutique.db"
@@ -51,6 +52,7 @@ class Settings(BaseSettings):
     # Auth & signing
     verification_secret: str = "change_me_32_characters_minimum_"
     admin_password: str = "Priya@1999"
+    developer_admin_password: str = "Priya@1999"
     jwt_secret: str = "change_me_jwt_signing_secret_too_"
     jwt_ttl: int = 43200  # 12 hours
 
@@ -68,7 +70,7 @@ class Settings(BaseSettings):
 
     @property
     def cors_origins(self) -> list[str]:
-        return [o.strip() for o in self.allowed_origins.split(",") if o.strip()]
+        return list(dict.fromkeys([o.strip() for o in f"{self.allowed_origins},{self.frontend_url}".split(",") if o.strip()]))
 
     @property
     def whatsapp_live_mode(self) -> bool:

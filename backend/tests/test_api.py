@@ -360,7 +360,8 @@ def test_checkout_totals_with_fall_pico_and_coupon() -> None:
     assert order["discount"] == 2500.0
     assert order["gst"] == pytest.approx(round((33470 + 250 - 2500) * 0.05, 2))
     assert order["shipping"] == 0.0
-    assert order["total"] == pytest.approx(order["subtotal"] + order["addons"] - order["discount"] + order["gst"])
+    assert order["maintenance_fee"] == 12.0
+    assert order["total"] == pytest.approx(order["subtotal"] + order["addons"] - order["discount"] + order["gst"] + order["maintenance_fee"])
     assert order["status"] == OrderStatus.PLACED
     assert order["payment_status"] == "pending"
 

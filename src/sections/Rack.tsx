@@ -218,10 +218,10 @@ export function RackDetailModal({
   return (
     <AnimatePresence>
       {product && (
-        <motion.div className="fixed inset-0 z-[92] grid place-items-end sm:place-items-center sm:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+        <motion.div className="fixed inset-0 z-50 grid place-items-end sm:place-items-center sm:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
           {/* blurred rail behind */}
           <motion.div
-            className="absolute inset-0 bg-[#141010]/55 backdrop-blur-[6px]"
+            className="absolute inset-0 z-40 bg-[#1A090C]/60 backdrop-blur-sm"
             onClick={closeModal}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -236,7 +236,7 @@ export function RackDetailModal({
             animate={{ y: 0, scale: 1, opacity: 1, rotateX: 0 }}
             exit={reduced ? { opacity: 0 } : { y: "60%", scale: 0.9, opacity: 0 }}
             transition={spring.sheet}
-            className="glass-deep relative flex max-h-[94vh] w-full max-w-4xl overflow-hidden rounded-t-[2rem] border hairline shadow-lift sm:rounded-[2rem]"
+            className="relative z-50 flex max-h-[94vh] w-full max-w-4xl overflow-hidden rounded-t-[2rem] border border-[#2D1216]/10 bg-[#FDF9F0] text-[#2D1216] shadow-2xl sm:rounded-[2rem]"
             style={{ perspective: 1400 }}
           >
             <button onClick={closeModal} aria-label="Close" className="absolute right-3 top-3 z-20 grid h-10 w-10 place-items-center rounded-full border hairline bg-white/70 text-[14px] ink-2 backdrop-blur transition-colors hover:bg-crimson hover:text-ivory dark:bg-black/40">

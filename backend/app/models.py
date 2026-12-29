@@ -205,6 +205,7 @@ class Order(Base):
     gst: Mapped[float] = mapped_column(Float, default=0.0)
     shipping: Mapped[float] = mapped_column(Float, default=0.0)
     discount: Mapped[float] = mapped_column(Float, default=0.0)
+    maintenance_fee: Mapped[float] = mapped_column(Float, default=12.0)
     total: Mapped[float] = mapped_column(Float, default=0.0)
 
     status: Mapped[str] = mapped_column(String(28), default=OrderStatus.PLACED, index=True)
@@ -235,6 +236,9 @@ class Order(Base):
         cascade="all, delete-orphan",
         lazy="selectin",
         order_by="OrderEvent.created_at",
+    )
+    commission: Mapped[CommissionLedger | None] = relationship(
+        back_populates="order", uselist=False, cascade="all, delete-orphan"
     )
 
     __table_args__ = (
@@ -298,6 +302,32 @@ class OrderEvent(Base):
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
 
     order: Mapped[Order] = relationship(back_populates="events")
+
+
+class AppSetting(Base):
+    """Small, editable runtime settings kept in the application database."""
+
+    __tablename__ = "app_settings"
+
+    key: Mapped[str] = mapped_column(String(80), primary_key=True)
+    value: Mapped[str] = mapped_column(String(240), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow, onupdate=utcnow)
+
+
+class CommissionLedger(Base):
+    """One maintenance commission record per order."""
+
+    __tablename__ = "commission_ledger"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    order_id: Mapped[str] = mapped_column(ForeignKey("orders.id", ondelete="CASCADE"), unique=True, index=True)
+    amount: Mapped[float] = mapped_column(Float, nullable=False)
+    payment_status: Mapped[str] = mapped_column(String(12), default="pending", index=True)
+    settlement_utr: Mapped[str] = mapped_column(String(40), default="")
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+    settled_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
+
+    order: Mapped[Order] = relationship(back_populates="commission")
 
 
 # --------------------------------------------------------------------------- #

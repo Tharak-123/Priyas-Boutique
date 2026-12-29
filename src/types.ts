@@ -88,6 +88,7 @@ export interface Totals {
   gst: number;
   shipping: number;
   discount: number;
+  maintenance_fee: number;
   total: number;
   count: number;
   coupon_code: string;
@@ -148,6 +149,7 @@ export interface Order {
   gst: number;
   shipping: number;
   discount: number;
+  maintenance_fee: number;
   total: number;
   created_at: string;
   updated_at: string;
@@ -178,6 +180,7 @@ export interface Reservation {
   gst: number;
   shipping: number;
   discount: number;
+  maintenance_fee: number;
   total: number;
   lines: Array<Record<string, unknown>>;
   upi_link: string;
@@ -249,6 +252,25 @@ export interface Stats {
   whatsapp_mode: "live" | "demo";
 }
 
+export interface CommissionLedgerRow {
+  id: number;
+  order_id: string;
+  amount: number;
+  payment_status: "pending" | "settled";
+  settlement_utr: string;
+  created_at: string;
+  settled_at: string | null;
+}
+
+export interface CommissionDashboard {
+  total_orders: number;
+  total_commission: number;
+  pending_dues: number;
+  settled_amount: number;
+  ledger: CommissionLedgerRow[];
+  settings: { maintenance_fee_per_order: number; maintenance_mode: boolean };
+}
+
 export interface NotificationLog {
   id: number;
   order_id: string;
@@ -278,6 +300,8 @@ export interface ShopConfig {
   free_shipping_above: number;
   flat_shipping: number;
   fall_pico_charge: number;
+  maintenance_fee_per_order: number;
+  maintenance_mode: boolean;
   reservation_ttl: number;
   bespoke_sku: string;
   store_city?: string;

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import type { Dispatch, SetStateAction } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Activity,
@@ -16,13 +17,15 @@ import {
   TrendingUp,
   TriangleAlert,
   Truck,
+  Download,
+  Settings2,
 } from "lucide-react";
 import { cn } from "@/utils/cn";
 import { inr } from "@/data/catalog";
 import { spring } from "@/utils/motion";
 import * as api from "@/api/client";
 import { useApp } from "@/context/App";
-import type { NotificationLog, Order, OrderStatusCode, Stats } from "@/types";
+import type { CommissionDashboard, NotificationLog, Order, OrderStatusCode, Stats } from "@/types";
 
 /** Owner console: verify queue, fulfilment pipeline, stats and WhatsApp logs. */
 
@@ -34,24 +37,32 @@ const NEXT_LABEL: Partial<Record<OrderStatusCode, string>> = {
   OUT_FOR_DELIVERY: "Mark delivered",
 };
 
-type Tab = "orders" | "products" | "logs";
+type Tab = "orders" | "products" | "logs" | "maintenance";
 
 export function AdminDashboard() {
   const { adminAuthed, setAdminAuthed, navigate, toast, pushIsland } = useApp();
   const [password, setPassword] = useState("");
+  const [role, setRole] = useState<"owner" | "developer_admin">("owner");
   const [tab, setTab] = useState<Tab>("orders");
   const [orders, setOrders] = useState<Order[]>([]);
   const [stats, setStats] = useState<Stats | null>(null);
   const [logs, setLogs] = useState<NotificationLog[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
   const [expanded, setExpanded] = useState<string | null>(null);
+  const [maintenance, setMaintenance] = useState<CommissionDashboard | null>(null);
+  const [feeDraft, setFeeDraft] = useState("12");
+  const [utrDrafts, setUtrDrafts] = useState<Record<number, string>>({});
 
   const load = useCallback(async () => {
     try {
-      const [orderList, statBlock] = await Promise.all([api.adminOrders(), api.adminStats()]);
+      const [orderList, statBlock, maintenanceBlock] = await Promise.all([api.adminOrders(), api.adminStats(), api.adminMaintenance().catch(() => null)]);
       setOrders(orderList);
       setStats(statBlock);
       setLogs(await api.adminNotifications());
+      if (maintenanceBlock) {
+        setMaintenance(maintenanceBlock);
+        setFeeDraft(String(maintenanceBlock.settings.maintenance_fee_per_order));
+      }
     } catch (error) {
       toast({ tone: "warn", title: "Could not load the console", message: error instanceof Error ? error.message : "" });
     }
@@ -64,7 +75,7 @@ export function AdminDashboard() {
   const signIn = async (event: React.FormEvent) => {
     event.preventDefault();
     try {
-      await api.adminLogin(password);
+      await api.adminLogin(password, role);
       setAdminAuthed(true);
       toast({ tone: "success", title: "Signed in", message: "Welcome back, Priya" });
     } catch (error) {
@@ -116,6 +127,10 @@ export function AdminDashboard() {
             placeholder="Password"
             className="mt-6 w-full rounded-2xl border hairline bg-surface-2 px-4 py-3 text-center text-[14px] ink outline-none focus:border-maroon dark:focus:border-gold"
           />
+          <select value={role} onChange={(e) => setRole(e.target.value as typeof role)} className="mt-3 w-full rounded-2xl border hairline bg-surface-2 px-4 py-3 text-center text-[13px] ink">
+            <option value="owner">Owner</option>
+            <option value="developer_admin">Developer admin</option>
+          </select>
           <button className="mt-3 w-full rounded-full bg-maroon py-3.5 text-[13px] font-semibold uppercase tracking-[0.12em] text-ivory dark:bg-gold dark:text-obsidian">
             Sign in
           </button>
@@ -184,7 +199,7 @@ export function AdminDashboard() {
 
       {/* -------------------------------------------------------------- tabs */}
       <div className="mt-7 flex gap-1.5 rounded-full border hairline bg-surface p-1.5">
-        {([["orders", "Orders"], ["products", "Stock"], ["logs", "WhatsApp"]] as Array<[Tab, string]>).map(([value, label]) => (
+        {([["orders", "Orders"], ["products", "Stock"], ["logs", "WhatsApp"], ["maintenance", "Maintenance & Commission"]] as Array<[Tab, string]>).map(([value, label]) => (
           <button
             key={value}
             onClick={() => setTab(value)}
@@ -368,6 +383,26 @@ export function AdminDashboard() {
               </ul>
             </div>
           )}
+
+          {tab === "maintenance" && maintenance && (
+            <MaintenancePanel
+              dashboard={maintenance}
+              feeDraft={feeDraft}
+              setFeeDraft={setFeeDraft}
+              utrDrafts={utrDrafts}
+              setUtrDrafts={setUtrDrafts}
+              onUpdate={async (payload) => {
+                await api.adminUpdateMaintenance(payload);
+                await load();
+                toast({ tone: "success", title: "Maintenance settings saved" });
+              }}
+              onSettle={async (id) => {
+                await api.adminSettleCommission(id, utrDrafts[id] ?? "");
+                await load();
+                toast({ tone: "success", title: "Commission marked settled" });
+              }}
+            />
+          )}
         </motion.div>
       </AnimatePresence>
 
@@ -375,6 +410,75 @@ export function AdminDashboard() {
         <Radio className="h-3.5 w-3.5 text-emerald-600" strokeWidth={1.9} />
         Every status change here pushes an SSE frame and queues a customer WhatsApp update.
       </p>
+    </div>
+  );
+}
+
+function MaintenancePanel({
+  dashboard,
+  feeDraft,
+  setFeeDraft,
+  utrDrafts,
+  setUtrDrafts,
+  onUpdate,
+  onSettle,
+}: {
+  dashboard: CommissionDashboard;
+  feeDraft: string;
+  setFeeDraft: (value: string) => void;
+  utrDrafts: Record<number, string>;
+  setUtrDrafts: Dispatch<SetStateAction<Record<number, string>>>;
+  onUpdate: (payload: { maintenance_fee_per_order?: number; maintenance_mode?: boolean }) => Promise<void>;
+  onSettle: (id: number) => Promise<void>;
+}) {
+  const exportCsv = () => {
+    const header = "id,order_id,amount,payment_status,settlement_utr,created_at,settled_at";
+    const rows = dashboard.ledger.map((row) => [row.id, row.order_id, row.amount, row.payment_status, row.settlement_utr, row.created_at, row.settled_at ?? ""].join(","));
+    const blob = new Blob([[header, ...rows].join("\n")], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "commission-ledger.csv";
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <div className="mt-5 space-y-5">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          ["Total orders", dashboard.total_orders],
+          ["Total commission", dashboard.total_commission],
+          ["Pending dues", dashboard.pending_dues],
+          ["Settled amount", dashboard.settled_amount],
+        ].map(([label, value]) => (
+          <div key={String(label)} className="rounded-3xl border border-[#2D1216]/10 bg-[#FDF9F0] p-4 shadow-ambient">
+            <p className="eyebrow text-[#9A6F1B]">{label}</p>
+            <p className="num mt-2 font-display text-[26px] text-[#2D1216]">{label === "Total orders" ? value : inr(Number(value))}</p>
+          </div>
+        ))}
+      </div>
+
+      <section className="rounded-3xl border border-[#2D1216]/10 bg-[#FDF9F0] p-5 shadow-ambient">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h2 className="flex items-center gap-2 font-display text-[22px] text-[#2D1216]"><Settings2 className="h-4 w-4 text-[#9A6F1B]" /> App maintenance &amp; commission</h2>
+            <p className="mt-1 text-[12.5px] text-[#2D1216]/70">₹{dashboard.settings.maintenance_fee_per_order} is added server-side to every order.</p>
+          </div>
+          <a href="https://wa.me/918309355542" target="_blank" rel="noopener noreferrer" className="rounded-2xl border border-[#9A6F1B]/40 px-4 py-3 text-[12px] text-[#2D1216]">Developer support<br /><b>Tharaka Durga Reddy Mopuri</b><br />+91 8309355542</a>
+        </div>
+        <div className="mt-5 flex flex-wrap items-end gap-3">
+          <label className="text-[12px] text-[#2D1216]"><span className="mb-1 block uppercase tracking-[.12em] text-[#9A6F1B]">Fee per order (₹)</span><input value={feeDraft} onChange={(e) => setFeeDraft(e.target.value)} type="number" min="0" step="0.01" className="w-32 rounded-xl border border-[#2D1216]/15 bg-white px-3 py-2 text-[#2D1216]" /></label>
+          <button onClick={() => void onUpdate({ maintenance_fee_per_order: Number(feeDraft) })} className="rounded-full bg-[#4A1219] px-4 py-2.5 text-[12px] font-semibold text-[#FDF9F0]">Save fee</button>
+          <button onClick={() => void onUpdate({ maintenance_mode: !dashboard.settings.maintenance_mode })} className="rounded-full border border-[#4A1219]/30 px-4 py-2.5 text-[12px] font-semibold text-[#4A1219]">{dashboard.settings.maintenance_mode ? "Disable maintenance mode" : "Enable maintenance mode"}</button>
+          <button onClick={exportCsv} className="ml-auto inline-flex items-center gap-2 rounded-full border border-[#2D1216]/15 px-4 py-2.5 text-[12px] text-[#2D1216]"><Download className="h-3.5 w-3.5" /> Export CSV</button>
+        </div>
+      </section>
+
+      <section className="overflow-hidden rounded-3xl border border-[#2D1216]/10 bg-[#FDF9F0] shadow-ambient">
+        <div className="border-b border-[#2D1216]/10 px-5 py-4"><h2 className="font-display text-[21px] text-[#2D1216]">Per-order commission ledger</h2></div>
+        <div className="overflow-x-auto"><table className="w-full min-w-[720px] text-left text-[12px] text-[#2D1216]"><thead className="bg-[#4A1219] text-[#FDF9F0]"><tr><th className="px-5 py-3">Order</th><th className="px-5 py-3">Amount</th><th className="px-5 py-3">Status</th><th className="px-5 py-3">Settlement UTR</th><th className="px-5 py-3">Action</th></tr></thead><tbody>{dashboard.ledger.map((row) => <tr key={row.id} className="border-b border-[#2D1216]/10"><td className="px-5 py-3 font-mono">{row.order_id}</td><td className="px-5 py-3 num">{inr(row.amount)}</td><td className="px-5 py-3 capitalize">{row.payment_status}</td><td className="px-5 py-3">{row.payment_status === "pending" ? <input value={utrDrafts[row.id] ?? ""} onChange={(e) => setUtrDrafts((prev) => ({ ...prev, [row.id]: e.target.value }))} placeholder="Optional UTR" className="rounded-lg border border-[#2D1216]/15 bg-white px-2 py-1.5" /> : row.settlement_utr || "—"}</td><td className="px-5 py-3">{row.payment_status === "pending" && <button onClick={() => void onSettle(row.id)} className="rounded-full bg-[#4A1219] px-3 py-1.5 font-semibold text-[#FDF9F0]">Mark as settled</button>}</td></tr>)}</tbody></table></div>
+      </section>
     </div>
   );
 }

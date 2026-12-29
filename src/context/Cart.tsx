@@ -42,7 +42,7 @@ const CartCtx = createContext<CartValue | null>(null);
 const lineKey = (productId: string, size: string) => `${productId}::${size}`;
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const { products, toast, pushIsland } = useApp();
+  const { products, toast, pushIsland, shopConfig } = useApp();
   const { syncStock } = useWishlist();
   const reduced = useReducedMotion();
   const [lines, setLines] = useState<CartLine[]>(() => {
@@ -88,17 +88,19 @@ export function CartProvider({ children }: { children: ReactNode }) {
     const taxable = Math.max(0, subtotal + addons - discount);
     const gst = +(taxable * CONFIG.gst_rate).toFixed(2);
     const shipping = taxable === 0 || taxable >= CONFIG.free_shipping_above ? 0 : CONFIG.flat_shipping;
+    const maintenance_fee = lines.length ? shopConfig.maintenance_fee_per_order : 0;
     return {
       subtotal: +subtotal.toFixed(2),
       addons: +addons.toFixed(2),
       gst,
       shipping,
       discount,
-      total: +(taxable + gst + shipping).toFixed(2),
+      maintenance_fee,
+      total: +(taxable + gst + shipping + maintenance_fee).toFixed(2),
       count,
       coupon_code: discount > 0 ? couponCode : "",
     };
-  }, [lines, byId, coupon, couponCode, reservation]);
+  }, [lines, byId, coupon, couponCode, reservation, shopConfig.maintenance_fee_per_order]);
 
   const add = useCallback<CartValue["add"]>(
     (product, { size, qty, customization, source }) => {
