@@ -5,11 +5,76 @@ on:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
+  workflow_dispatch:
+
+# Cancel superseded runs on the same ref so the queue never backs up.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+env:
+  NODE_VERSION: '20'
+  PYTHON_VERSION: '3.11'
 
 jobs:
+  frontend-validation:
+    name: Build & Type-Check Frontend (React + Vite + TS)
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: './package-lock.json'
+
+      - name: Install Node Dependencies
+        run: npm ci
+
+      - name: Type-Check (strict)
+        run: npx tsc --noEmit
+
+      - name: Build Production Bundle
+        run: npm run build
+        env:
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL || 'https://api.example.com/api/v1' }}
+
+      - name: Enforce Bundle Size Budget
+        run: |
+          SIZE=$(du -sk dist | cut -f1)
+          echo "dist size: ${SIZE} KB"
+          if [ "${SIZE}" -gt 2048 ]; then
+            echo "::error::Bundle exceeds the 2 MB budget (${SIZE} KB)"
+            exit 1
+          fi
+
+      - name: Record Build Metadata
+        id: meta
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist
+          path: dist
+          retention-days: 14
+          if-no-files-found: error
+
   backend-validation:
     name: Test & Validate Backend (FastAPI + SQLite)
     runs-on: ubuntu-latest
+    timeout-minutes: 12
 
     defaults:
       run:
@@ -19,16 +84,18 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Set up Python 3.11
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: ${{ env.PYTHON_VERSION }}
           cache: 'pip'
+          cache-dependency-path: './backend/requirements.txt'
 
       - name: Install Python Dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+          pip install -r requirements-dev.txt
 
       - name: Validate Database Schema & Catalog Seeding
         run: |
@@ -36,39 +103,71 @@ jobs:
           python seed.py
         env:
           DATABASE_URL: sqlite:///./test_boutique.db
+          MERCHANT_UPI_ID: ${{ vars.MERCHANT_UPI_ID }}
+          MERCHANT_NAME: "Priya's Boutique"
+          OWNER_WHATSAPP_NUMBER: ${{ vars.OWNER_WHATSAPP_NUMBER }}
+          VERIFICATION_SECRET: ${{ secrets.VERIFICATION_SECRET }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+
+      - name: Syntax & Compilation Verification
+        run: python -m py_compile app/main.py app/models.py app/schemas.py app/config.py app/services/*.py
+
+      - name: Run Test Suite
+        run: pytest -q --tb=short
+        env:
+          DATABASE_URL: sqlite:///./test_boutique.db
+          VERIFICATION_SECRET: ${{ secrets.VERIFICATION_SECRET || 'ci_test_secret_32_characters_long' }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD || 'admin' }}
+
+      - name: API Smoke Test
+        run: |
+          python seed.py
+          uvicorn app.main:app --host 127.0.0.1 --port 8000 --log-level warning &
+          SERVER_PID=$!
+          trap 'kill ${SERVER_PID} 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 20); do
+            curl -fsS http://127.0.0.1:8000/healthz > /dev/null && break
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8000/healthz | grep -q '"status":"ok"'
+          curl -fsS "http://127.0.0.1:8000/api/v1/products?limit=5" | grep -q '"items"'
+          curl -fsS http://127.0.0.1:8000/api/v1/categories | grep -q 'Sarees'
+          echo "Smoke test passed"
+        env:
+          DATABASE_URL: sqlite:///./smoke_boutique.db
           MERCHANT_UPI_ID: priyasboutique@upi
           MERCHANT_NAME: "Priya's Boutique"
           OWNER_WHATSAPP_NUMBER: "919000000000"
-          VERIFICATION_SECRET: "ci_test_secret_32_characters_long_123"
-          ADMIN_PASSWORD: "admin"
+          VERIFICATION_SECRET: ci_test_secret_32_characters_long
+          ADMIN_PASSWORD: admin
 
-      - name: Syntax & Compilation Verification
-        run: |
-          python -m py_compile app/main.py app/models.py app/schemas.py app/services/*.py
-
-  frontend-validation:
-    name: Build & Type-Check Frontend (React + Vite + TS)
+  deploy-pages:
+    name: Deploy Boutique to GitHub Pages
+    needs: [frontend-validation]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
-
-    defaults:
-      run:
-        working-directory: ./frontend
-
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Set up Node.js 20
-        uses: actions/setup-node@v4
+      - name: Download Build Artifact
+        uses: actions/download-artifact@v4
         with:
-          node-version: '20'
-          cache: 'npm'
-          cache-dependency-path: './frontend/package.json'
+          name: frontend-dist
+          path: dist
 
-      - name: Install Node Dependencies
-        run: npm install
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
 
-      - name: Verify TypeScript & Build Production Bundle
-        run: npm run build
-        env:
-          VITE_API_BASE_URL: https://api.example.com/api/v1
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

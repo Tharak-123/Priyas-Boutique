@@ -1,49 +1,56 @@
-# Environment & Secrets
+# --- Environment & secrets -------------------------------------------------
 .env
 .env.local
+.env.*.local
 *.env
+!.env.example
 
-# Python & Virtual Environments
+# --- Node / Vite -----------------------------------------------------------
+node_modules/
+dist/
+dist-ssr/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tsbuildinfo
+
+# --- Python (backend/) -----------------------------------------------------
 __pycache__/
 *.py[cod]
 *$py.class
 .venv/
 venv/
 ENV/
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+coverage.xml
 
-# SQLite Databases
+# --- SQLite (never commit customer or order data) --------------------------
 *.db
 *.sqlite3
 *.db-journal
 *.db-wal
+*.db-shm
 priyas_boutique.db
+test_boutique.db
+smoke_boutique.db
 
-# Node.js & Vite
-node_modules/
-frontend/dist/
-frontend/.vite/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# Operating System & IDEs
+# --- Editor / OS -----------------------------------------------------------
 .DS_Store
 Thumbs.db
-.vscode/
 .idea/
+.vscode/*
+!.vscode/extensions.json
 *.swp
+*.swo
+*.orig
+
+# Local sandbox tooling
+backend/.deps/
+.logs/
+*.local

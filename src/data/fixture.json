@@ -1,0 +1,2311 @@
+{
+ "products": [
+  {
+   "id": "PB-SAR-001",
+   "name": "Ambara Organza Handblock Saree",
+   "category": "Sarees",
+   "sub_category": "Organza",
+   "price": 5490,
+   "mrp": 7990,
+   "fabric": "Pure organza silk",
+   "color_name": "Rose Ash",
+   "color_hex": "#C97C8C",
+   "variants": [
+    {
+     "name": "Rose Ash",
+     "hex": "#C97C8C"
+    },
+    {
+     "name": "Sea Foam",
+     "hex": "#8FBFA9"
+    },
+    {
+     "name": "Ivory",
+     "hex": "#EFE4D2"
+    }
+   ],
+   "sizes": [
+    "Free Size"
+   ],
+   "images": [
+    "https://images.pexels.com/photos/6842791/pexels-photo-6842791.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/29049398/pexels-photo-29049398.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/12081258/pexels-photo-12081258.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200"
+   ],
+   "weave_macro_image": "https://images.pexels.com/photos/12081258/pexels-photo-12081258.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "occasion": "Cocktail",
+   "rating": 4.6,
+   "reviews": 118,
+   "stock": 11,
+   "description": "Crisp organza with hand-blocked scallops and a narrow satin edging so the never-frays border stays sharp for years.",
+   "style_note": "Airy 5.5 m drape with a 0.8 m blouse piece. Falls best with a structured lining.",
+   "tags": [
+    "Lightweight",
+    "New In",
+    "Silk Sarees"
+   ],
+   "is_featured": true,
+   "is_new": true,
+   "includes_blouse_piece": true,
+   "fall_pico_available": true,
+   "custom_stitching_available": false,
+   "care": "Dry clean only. Store wrapped in muslin away from direct sunlight so the zari does not tarnish."
+  },
+  {
+   "id": "PB-SAR-002",
+   "name": "Kashmiri Firozi Georgette Saree",
+   "category": "Sarees",
+   "sub_category": "Georgette",
+   "price": 4290,
+   "mrp": 6490,
+   "fabric": "Pure georgette",
+   "color_name": "Firozi Blue",
+   "color_hex": "#2B3A67",
+   "variants": [
+    {
+     "name": "Firozi Blue",
+     "hex": "#2B3A67"
+    },
+    {
+     "name": "Wine",
+     "hex": "#6B2240"
+    }
+   ],
+   "sizes": [
+    "Free Size"
+   ],
+   "images": [
+    "https://images.pexels.com/photos/37715980/pexels-photo-37715980.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/39164375/pexels-photo-39164375.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/4614119/pexels-photo-4614119.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200"
+   ],
+   "weave_macro_image": "https://images.pexels.com/photos/4614119/pexels-photo-4614119.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "occasion": "Office wear",
+   "rating": 4.5,
+   "reviews": 203,
+   "stock": 17,
+   "description": "Fluid georgette with a tonal shadow-work jaali — the saree that photographs beautifully on a 34° Proddatur afternoon.",
+   "style_note": "Softly falling, zero bulk. Our most-worn weekday silk-blend.",
+   "tags": [
+    "Bestseller",
+    "Silk Sarees"
+   ],
+   "is_featured": true,
+   "is_new": false,
+   "includes_blouse_piece": true,
+   "fall_pico_available": true,
+   "custom_stitching_available": false,
+   "care": "Dry clean only. Store wrapped in muslin away from direct sunlight so the zari does not tarnish."
+  },
+  {
+   "id": "PB-SAR-003",
+   "name": "Rangoli Designer Party Saree",
+   "category": "Sarees",
+   "sub_category": "Designer Party Wear",
+   "price": 7890,
+   "mrp": 11490,
+   "fabric": "Satin chiffon + aari work",
+   "color_name": "Deep Plum",
+   "color_hex": "#5B2333",
+   "variants": [
+    {
+     "name": "Deep Plum",
+     "hex": "#5B2333"
+    },
+    {
+     "name": "Obsidian",
+     "hex": "#231F20"
+    }
+   ],
+   "sizes": [
+    "Free Size"
+   ],
+   "images": [
+    "https://images.pexels.com/photos/28943670/pexels-photo-28943670.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/27575104/pexels-photo-27575104.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200"
+   ],
+   "weave_macro_image": "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "occasion": "Reception",
+   "rating": 4.8,
+   "reviews": 86,
+   "stock": 7,
+   "description": "Aari-embroidered yoke with sequin scatters across the body, finished with a pre-stitched one-shoulder drape.",
+   "style_note": "Arrives pre-draped — pin it once and you are done.",
+   "tags": [
+    "Hand Embroidered"
+   ],
+   "is_featured": true,
+   "is_new": false,
+   "includes_blouse_piece": true,
+   "fall_pico_available": true,
+   "custom_stitching_available": true,
+   "care": "Dry clean only. Store wrapped in muslin away from direct sunlight so the zari does not tarnish."
+  },
+  {
+   "id": "PB-SAR-004",
+   "name": "Madisar Tamil Ikat Saree",
+   "category": "Sarees",
+   "sub_category": "Handloom",
+   "price": 3690,
+   "mrp": 5290,
+   "fabric": "Cotton-silk ikat",
+   "color_name": "Madder Brown",
+   "color_hex": "#A8462F",
+   "variants": [
+    {
+     "name": "Madder Brown",
+     "hex": "#A8462F"
+    },
+    {
+     "name": "Indigo",
+     "hex": "#26415E"
+    }
+   ],
+   "sizes": [
+    "Free Size"
+   ],
+   "images": [
+    "https://images.pexels.com/photos/37706758/pexels-photo-37706758.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/34621854/pexels-photo-34621854.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/20531147/pexels-photo-20531147.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200"
+   ],
+   "weave_macro_image": "https://images.pexels.com/photos/20531147/pexels-photo-20531147.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "occasion": "Daily wear",
+   "rating": 4.4,
+   "reviews": 141,
+   "stock": 22,
+   "description": "Resist-dyed ikat from the Pochampally clusters — the motif edges blur slightly by design, never by mistake.",
+   "style_note": "Breaks in after two washes and then lives in your wardrobe for a decade.",
+   "tags": [
+    "Handloom Mark",
+    "Checked Sarees"
+   ],
+   "is_featured": false,
+   "is_new": false,
+   "includes_blouse_piece": true,
+   "fall_pico_available": true,
+   "custom_stitching_available": false,
+   "care": "Dry clean only. Store wrapped in muslin away from direct sunlight so the zari does not tarnish."
+  },
+  {
+   "id": "PB-SAR-005",
+   "name": "Noor Tussar Art-Silk Saree",
+   "category": "Sarees",
+   "sub_category": "Art Silk",
+   "price": 3190,
+   "mrp": 4590,
+   "fabric": "Tussar art silk",
+   "color_name": "Mustard",
+   "color_hex": "#C99A2E",
+   "variants": [
+    {
+     "name": "Mustard",
+     "hex": "#C99A2E"
+    },
+    {
+     "name": "Olive",
+     "hex": "#6E7B3F"
+    }
+   ],
+   "sizes": [
+    "Free Size"
+   ],
+   "images": [
+    "https://images.pexels.com/photos/38796456/pexels-photo-38796456.png?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/1322993/pexels-photo-1322993.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/12081258/pexels-photo-12081258.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200"
+   ],
+   "weave_macro_image": "https://images.pexels.com/photos/12081258/pexels-photo-12081258.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "occasion": "Festive",
+   "rating": 4.5,
+   "reviews": 97,
+   "stock": 19,
+   "description": "Slubby tussar texture with a hand-painted border — raw, warm and endlessly flattering on every skin tone.",
+   "tags": [
+    "Studio Exclusive",
+    "Checked Sarees"
+   ],
+   "is_featured": false,
+   "is_new": true,
+   "includes_blouse_piece": true,
+   "fall_pico_available": true,
+   "custom_stitching_available": false,
+   "care": "Dry clean only. Store wrapped in muslin away from direct sunlight so the zari does not tarnish."
+  },
+  {
+   "id": "PB-LEH-001",
+   "name": "Rajwada Zardozi Bridal Lehenga",
+   "category": "Lehengas",
+   "sub_category": "Bridal Zardozi",
+   "price": 64990,
+   "mrp": 89990,
+   "fabric": "Raw silk + hand zardozi",
+   "color_name": "Sindoor Red",
+   "color_hex": "#9B1C1C",
+   "variants": [
+    {
+     "name": "Sindoor Red",
+     "hex": "#9B1C1C"
+    },
+    {
+     "name": "Royal Maroon",
+     "hex": "#6A0F2A"
+    }
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "images": [
+    "https://images.pexels.com/photos/8110411/pexels-photo-8110411.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/16328174/pexels-photo-16328174.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200"
+   ],
+   "weave_macro_image": "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "occasion": "Wedding",
+   "rating": 5.0,
+   "reviews": 64,
+   "stock": 3,
+   "description": "Sixteen-panel lehenga carrying hand zardozi kalanjar across the border, a full can-can and a 4-metre sequin dupatta.",
+   "style_note": "Includes made-to-measure stitching and one complimentary alteration within 30 days.",
+   "tags": [
+    "Couture",
+    "Made to Measure",
+    "Zari & Brocade"
+   ],
+   "is_featured": true,
+   "is_new": false,
+   "includes_blouse_piece": false,
+   "fall_pico_available": false,
+   "custom_stitching_available": true,
+   "care": "Dry clean only. Store wrapped in muslin away from direct sunlight so the zari does not tarnish."
+  },
+  {
+   "id": "PB-LEH-002",
+   "name": "Gulmohar Mirror-Work Lehenga",
+   "category": "Lehengas",
+   "sub_category": "Festive Mirror-Work",
+   "price": 24990,
+   "mrp": 33990,
+   "fabric": "Georgette + Kutchi mirror",
+   "color_name": "Rani Pink",
+   "color_hex": "#C2185B",
+   "variants": [
+    {
+     "name": "Rani Pink",
+     "hex": "#C2185B"
+    },
+    {
+     "name": "Peacock",
+     "hex": "#0E7490"
+    }
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "images": [
+    "https://images.pexels.com/photos/16328174/pexels-photo-16328174.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/35872916/pexels-photo-35872916.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/18359546/pexels-photo-18359546.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200"
+   ],
+   "weave_macro_image": "https://images.pexels.com/photos/18359546/pexels-photo-18359546.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "occasion": "Sangeet",
+   "rating": 4.9,
+   "reviews": 152,
+   "stock": 5,
+   "description": "Abhla mirror work set by hand across the flare with a scalloped blouse that sits exactly on the shoulder.",
+   "style_note": "The twill-weight georgette holds a flare without a petticoat if you prefer it lighter.",
+   "tags": [
+    "Bestseller"
+   ],
+   "is_featured": true,
+   "is_new": false,
+   "includes_blouse_piece": false,
+   "fall_pico_available": false,
+   "custom_stitching_available": true,
+   "care": "Dry clean only. Store wrapped in muslin away from direct sunlight so the zari does not tarnish."
+  },
+  {
+   "id": "PB-LEH-003",
+   "name": "Nur Pastel Floral Lehenga Set",
+   "category": "Lehengas",
+   "sub_category": "Pastel Floral",
+   "price": 16490,
+   "mrp": 22990,
+   "fabric": "Organza + thread work",
+   "color_name": "Blush Ivory",
+   "color_hex": "#EEDCD4",
+   "variants": [
+    {
+     "name": "Blush Ivory",
+     "hex": "#EEDCD4"
+    },
+    {
+     "name": "Powder Blue",
+     "hex": "#8FA9C7"
+    },
+    {
+     "name": "Sage",
+     "hex": "#A9C4A0"
+    }
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "images": [
+    "https://images.pexels.com/photos/35872916/pexels-photo-35872916.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/15026766/pexels-photo-15026766.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/12081258/pexels-photo-12081258.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200"
+   ],
+   "weave_macro_image": "https://images.pexels.com/photos/12081258/pexels-photo-12081258.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "occasion": "Reception",
+   "rating": 4.7,
+   "reviews": 118,
+   "stock": 8,
+   "description": "Tonally embroidered florals on sheer organza — the pastel that reads champagne in daylight and ivory indoors.",
+   "tags": [
+    "New In"
+   ],
+   "is_featured": false,
+   "is_new": true,
+   "includes_blouse_piece": false,
+   "fall_pico_available": false,
+   "custom_stitching_available": true,
+   "care": "Dry clean only. Store wrapped in muslin away from direct sunlight so the zari does not tarnish."
+  },
+  {
+   "id": "PB-LEH-004",
+   "name": "Zeenat Velvet Lehenga",
+   "category": "Lehengas",
+   "sub_category": "Bridal Zardozi",
+   "price": 38990,
+   "mrp": 51990,
+   "fabric": "Velvet + dabka sitara",
+   "color_name": "Emerald",
+   "color_hex": "#0F5132",
+   "variants": [
+    {
+     "name": "Emerald",
+     "hex": "#0F5132"
+    },
+    {
+     "name": "Midnight",
+     "hex": "#191A3C"
+    }
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "images": [
+    "https://images.pexels.com/photos/25811178/pexels-photo-25811178.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/25389117/pexels-photo-25389117.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200"
+   ],
+   "weave_macro_image": "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "occasion": "Winter wedding",
+   "rating": 4.8,
+   "reviews": 47,
+   "stock": 4,
+   "description": "Winter-weight velvet with dabka-and-sitara aari on the borders, lined through the flare in shantoon for a clean fall.",
+   "tags": [
+    "Couture"
+   ],
+   "is_featured": false,
+   "is_new": false,
+   "includes_blouse_piece": false,
+   "fall_pico_available": false,
+   "custom_stitching_available": true,
+   "care": "Dry clean only. Store wrapped in muslin away from direct sunlight so the zari does not tarnish."
+  },
+  {
+   "id": "PB-LEH-005",
+   "name": "Sohani Photo-Lehenga with Dupatta",
+   "category": "Lehengas",
+   "sub_category": "Pastel Floral",
+   "price": 12990,
+   "mrp": 17990,
+   "fabric": "Silk cotton + pearl work",
+   "color_name": "Champagne",
+   "color_hex": "#D9B382",
+   "variants": [
+    {
+     "name": "Champagne",
+     "hex": "#D9B382"
+    },
+    {
+     "name": "Lilac",
+     "hex": "#B9A7D0"
+    }
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "images": [
+    "https://images.pexels.com/photos/21881566/pexels-photo-21881566.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/27155546/pexels-photo-27155546.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/20531147/pexels-photo-20531147.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200"
+   ],
+   "weave_macro_image": "https://images.pexels.com/photos/20531147/pexels-photo-20531147.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "occasion": "Engagement",
+   "rating": 4.6,
+   "reviews": 93,
+   "stock": 10,
+   "description": "Studio-favourite engagement lehenga: pearl-scattered bodice, 20-kali flare, and a light dupatta you can actually dance in.",
+   "tags": [
+    "Value Buy"
+   ],
+   "is_featured": true,
+   "is_new": false,
+   "includes_blouse_piece": false,
+   "fall_pico_available": false,
+   "custom_stitching_available": true,
+   "care": "Dry clean only. Store wrapped in muslin away from direct sunlight so the zari does not tarnish."
+  },
+  {
+   "id": "PB-PAT-001",
+   "name": "Kanchi Korvai Temple Saree",
+   "category": "Pattu Sarees",
+   "sub_category": "Kanjivaram Pure Silk",
+   "price": 18490,
+   "mrp": 26990,
+   "fabric": "Pure Kanjivaram mulberry silk",
+   "color_name": "Temple Maroon",
+   "color_hex": "#7B1E3B",
+   "variants": [
+    {
+     "name": "Temple Maroon",
+     "hex": "#7B1E3B"
+    },
+    {
+     "name": "Banarasi Gold",
+     "hex": "#C9A227"
+    },
+    {
+     "name": "Peacock Green",
+     "hex": "#1B5E4B"
+    }
+   ],
+   "sizes": [
+    "Free Size"
+   ],
+   "images": [
+    "https://images.pexels.com/photos/17152210/pexels-photo-17152210.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/12992077/pexels-photo-12992077.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200"
+   ],
+   "weave_macro_image": "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "occasion": "Wedding",
+   "rating": 4.9,
+   "reviews": 276,
+   "stock": 6,
+   "description": "Woven on a pit loom in Kanchipuram over 21 days. Three-shuttle korvai border in pure zari with a hand-picked karbu.",
+   "style_note": "Silk Mark certified. Comes with an unstitched blouse piece in the same weave.",
+   "tags": [
+    "Handwoven",
+    "Pure Zari",
+    "Silk Mark",
+    "Silk Sarees"
+   ],
+   "is_featured": true,
+   "is_new": false,
+   "includes_blouse_piece": true,
+   "fall_pico_available": true,
+   "custom_stitching_available": false,
+   "care": "Dry clean only. Store wrapped in muslin away from direct sunlight so the zari does not tarnish."
+  },
+  {
+   "id": "PB-PAT-002",
+   "name": "Gadwal Rudraksha Pattu Saree",
+   "category": "Pattu Sarees",
+   "sub_category": "Gadwal",
+   "price": 11490,
+   "mrp": 15990,
+   "fabric": "Gadwal silk-cotton",
+   "color_name": "Mustard & Maroon",
+   "color_hex": "#B8860B",
+   "variants": [
+    {
+     "name": "Mustard & Maroon",
+     "hex": "#B8860B"
+    },
+    {
+     "name": "Rust & Ivory",
+     "hex": "#B4552D"
+    }
+   ],
+   "sizes": [
+    "Free Size"
+   ],
+   "images": [
+    "https://images.pexels.com/photos/34621854/pexels-photo-34621854.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/37706758/pexels-photo-37706758.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/4614119/pexels-photo-4614119.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200"
+   ],
+   "weave_macro_image": "https://images.pexels.com/photos/4614119/pexels-photo-4614119.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "occasion": "Festive",
+   "rating": 4.7,
+   "reviews": 164,
+   "stock": 9,
+   "description": "Body in cotton, pallu in silk — the Gadwal trick that makes a festive saree wearable through a humid summer pooja.",
+   "tags": [
+    "Handloom Mark",
+    "Lightweight",
+    "Silk Sarees"
+   ],
+   "is_featured": true,
+   "is_new": false,
+   "includes_blouse_piece": true,
+   "fall_pico_available": true,
+   "custom_stitching_available": false,
+   "care": "Dry clean only. Store wrapped in muslin away from direct sunlight so the zari does not tarnish."
+  },
+  {
+   "id": "PB-PAT-003",
+   "name": "Devasthanam Temple Border Saree",
+   "category": "Pattu Sarees",
+   "sub_category": "Temple Border",
+   "price": 13990,
+   "mrp": 18990,
+   "fabric": "Kanchipuram silk",
+   "color_name": "Saffron & Green",
+   "color_hex": "#EA8C1C",
+   "variants": [
+    {
+     "name": "Saffron & Green",
+     "hex": "#EA8C1C"
+    },
+    {
+     "name": "Red & Gold",
+     "hex": "#8C2B2B"
+    }
+   ],
+   "sizes": [
+    "Free Size"
+   ],
+   "images": [
+    "https://images.pexels.com/photos/29049398/pexels-photo-29049398.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/17152210/pexels-photo-17152210.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200"
+   ],
+   "weave_macro_image": "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "occasion": "Wedding",
+   "rating": 4.8,
+   "reviews": 131,
+   "stock": 7,
+   "description": "Island temple borders in interlocked zari with a chequered body — the South Indian bride's default for a muhurtham.",
+   "tags": [
+    "Pure Zari",
+    "Zari & Brocade"
+   ],
+   "is_featured": false,
+   "is_new": true,
+   "includes_blouse_piece": true,
+   "fall_pico_available": true,
+   "custom_stitching_available": false,
+   "care": "Dry clean only. Store wrapped in muslin away from direct sunlight so the zari does not tarnish."
+  },
+  {
+   "id": "PB-PAT-004",
+   "name": "Meenakshi Silk Mark Pattu Saree",
+   "category": "Pattu Sarees",
+   "sub_category": "Kanjivaram Pure Silk",
+   "price": 21990,
+   "mrp": 29990,
+   "fabric": "Pure mulberry silk, 980 g",
+   "color_name": "Royal Blue",
+   "color_hex": "#1E3A8A",
+   "variants": [
+    {
+     "name": "Royal Blue",
+     "hex": "#1E3A8A"
+    },
+    {
+     "name": "Parrot Green",
+     "hex": "#166534"
+    }
+   ],
+   "sizes": [
+    "Free Size"
+   ],
+   "images": [
+    "https://images.pexels.com/photos/27575104/pexels-photo-27575104.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/39164375/pexels-photo-39164375.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/12081258/pexels-photo-12081258.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200"
+   ],
+   "weave_macro_image": "https://images.pexels.com/photos/12081258/pexels-photo-12081258.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "occasion": "Wedding",
+   "rating": 4.9,
+   "reviews": 88,
+   "stock": 4,
+   "description": "A heavy 980-gram saree with a 5-inch pallu carrying 240 hand-woven motifs. This one is an heirloom, not a purchase.",
+   "style_note": "Heaviest drape we stock. Ask for the lining recommendation at checkout.",
+   "tags": [
+    "Heirloom",
+    "Silk Mark",
+    "Zari & Brocade"
+   ],
+   "is_featured": true,
+   "is_new": false,
+   "includes_blouse_piece": true,
+   "fall_pico_available": true,
+   "custom_stitching_available": false,
+   "care": "Dry clean only. Store wrapped in muslin away from direct sunlight so the zari does not tarnish."
+  },
+  {
+   "id": "PB-PAT-005",
+   "name": "Korvai Rose Quartz Pattu Saree",
+   "category": "Pattu Sarees",
+   "sub_category": "Temple Border",
+   "price": 9990,
+   "mrp": 13990,
+   "fabric": "Kanchipuram silk",
+   "color_name": "Rose Quartz",
+   "color_hex": "#D98BA0",
+   "variants": [
+    {
+     "name": "Rose Quartz",
+     "hex": "#D98BA0"
+    },
+    {
+     "name": "Antique Gold",
+     "hex": "#C9A227"
+    }
+   ],
+   "sizes": [
+    "Free Size"
+   ],
+   "images": [
+    "https://images.pexels.com/photos/25389117/pexels-photo-25389117.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/28943670/pexels-photo-28943670.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200"
+   ],
+   "weave_macro_image": "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "occasion": "Reception",
+   "rating": 4.6,
+   "reviews": 107,
+   "stock": 12,
+   "description": "A lighter-weight pattu in a blush body with a contrast gold korvai border — the one mothers-in-law approve of.",
+   "tags": [
+    "New In"
+   ],
+   "is_featured": false,
+   "is_new": true,
+   "includes_blouse_piece": true,
+   "fall_pico_available": true,
+   "custom_stitching_available": false,
+   "care": "Dry clean only. Store wrapped in muslin away from direct sunlight so the zari does not tarnish."
+  },
+  {
+   "id": "PB-BAN-001",
+   "name": "Varanasi Katan Silk Jangla Saree",
+   "category": "Banaras Sarees",
+   "sub_category": "Katan Silk",
+   "price": 14490,
+   "mrp": 20490,
+   "fabric": "Katan silk with real zari",
+   "color_name": "Wine & Gold",
+   "color_hex": "#6B2240",
+   "variants": [
+    {
+     "name": "Wine & Gold",
+     "hex": "#6B2240"
+    },
+    {
+     "name": "Teal",
+     "hex": "#115E59"
+    }
+   ],
+   "sizes": [
+    "Free Size"
+   ],
+   "images": [
+    "https://images.pexels.com/photos/12992077/pexels-photo-12992077.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/27575104/pexels-photo-27575104.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200"
+   ],
+   "weave_macro_image": "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "occasion": "Wedding",
+   "rating": 4.9,
+   "reviews": 198,
+   "stock": 8,
+   "description": "Full jangla jaal in katan silk — vines, leaves and creepers edge to edge, hand-drawn on the jacquard cards in Madanpura.",
+   "tags": [
+    "Bestseller",
+    "Pure Zari",
+    "Zari & Brocade",
+    "Silk Sarees"
+   ],
+   "is_featured": true,
+   "is_new": false,
+   "includes_blouse_piece": true,
+   "fall_pico_available": true,
+   "custom_stitching_available": false,
+   "care": "Dry clean only. Store wrapped in muslin away from direct sunlight so the zari does not tarnish."
+  },
+  {
+   "id": "PB-BAN-002",
+   "name": "Kadhuan Brocade Zari Saree",
+   "category": "Banaras Sarees",
+   "sub_category": "Brocade Zari",
+   "price": 22490,
+   "mrp": 30990,
+   "fabric": "Kadhuan brocade silk",
+   "color_name": "Antique Gold",
+   "color_hex": "#C9A227",
+   "variants": [
+    {
+     "name": "Antique Gold",
+     "hex": "#C9A227"
+    },
+    {
+     "name": "Silver Mist",
+     "hex": "#9CA3AF"
+    }
+   ],
+   "sizes": [
+    "Free Size"
+   ],
+   "images": [
+    "https://images.pexels.com/photos/28943670/pexels-photo-28943670.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/17152210/pexels-photo-17152210.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200"
+   ],
+   "weave_macro_image": "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "occasion": "Wedding",
+   "rating": 5.0,
+   "reviews": 71,
+   "stock": 3,
+   "description": "Hand-inserted kadhuan butis — each motif is a separate extra-weft, which is why a single saree takes the weaver 45 days.",
+   "style_note": "The reverse shows small floats. That is proof of kadhuan, not a defect.",
+   "tags": [
+    "Heirloom",
+    "Handwoven",
+    "Zari & Brocade"
+   ],
+   "is_featured": true,
+   "is_new": false,
+   "includes_blouse_piece": true,
+   "fall_pico_available": true,
+   "custom_stitching_available": false,
+   "care": "Dry clean only. Store wrapped in muslin away from direct sunlight so the zari does not tarnish."
+  },
+  {
+   "id": "PB-BAN-003",
+   "name": "Camelia Tissue Banarasi Saree",
+   "category": "Banaras Sarees",
+   "sub_category": "Tissue Banarasi",
+   "price": 8490,
+   "mrp": 11990,
+   "fabric": "Tissue silk with zari",
+   "color_name": "Champagne Rose",
+   "color_hex": "#E5B4A0",
+   "variants": [
+    {
+     "name": "Champagne Rose",
+     "hex": "#E5B4A0"
+    },
+    {
+     "name": "Aqua",
+     "hex": "#7FB6B2"
+    }
+   ],
+   "sizes": [
+    "Free Size"
+   ],
+   "images": [
+    "https://images.pexels.com/photos/6842791/pexels-photo-6842791.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/35872916/pexels-photo-35872916.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/12081258/pexels-photo-12081258.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200"
+   ],
+   "weave_macro_image": "https://images.pexels.com/photos/12081258/pexels-photo-12081258.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "occasion": "Sangeet",
+   "rating": 4.7,
+   "reviews": 176,
+   "stock": 14,
+   "description": "Translucent tissue with a metallic sheen that catches string lights — the guest saree that gets complimented first.",
+   "tags": [
+    "Lightweight",
+    "New In"
+   ],
+   "is_featured": false,
+   "is_new": true,
+   "includes_blouse_piece": true,
+   "fall_pico_available": true,
+   "custom_stitching_available": false,
+   "care": "Dry clean only. Store wrapped in muslin away from direct sunlight so the zari does not tarnish."
+  },
+  {
+   "id": "PB-BAN-004",
+   "name": "Tanchoi Peacock Banarasi Saree",
+   "category": "Banaras Sarees",
+   "sub_category": "Katan Silk",
+   "price": 16990,
+   "mrp": 23490,
+   "fabric": "Tanchoi silk",
+   "color_name": "Peacock Green",
+   "color_hex": "#1B5E4B",
+   "variants": [
+    {
+     "name": "Peacock Green",
+     "hex": "#1B5E4B"
+    },
+    {
+     "name": "Mustard",
+     "hex": "#C99A2E"
+    }
+   ],
+   "sizes": [
+    "Free Size"
+   ],
+   "images": [
+    "https://images.pexels.com/photos/39164375/pexels-photo-39164375.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/15014986/pexels-photo-15014986.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/4614119/pexels-photo-4614119.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200"
+   ],
+   "weave_macro_image": "https://images.pexels.com/photos/4614119/pexels-photo-4614119.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "occasion": "Festive",
+   "rating": 4.8,
+   "reviews": 92,
+   "stock": 6,
+   "description": "Reversible tanchoi weave with myrtle-and-peacock figures — no floats on the back, so both sides are wearable.",
+   "tags": [
+    "Handwoven",
+    "Silk Sarees"
+   ],
+   "is_featured": true,
+   "is_new": false,
+   "includes_blouse_piece": true,
+   "fall_pico_available": true,
+   "custom_stitching_available": false,
+   "care": "Dry clean only. Store wrapped in muslin away from direct sunlight so the zari does not tarnish."
+  },
+  {
+   "id": "PB-BAN-005",
+   "name": "Cutwork Tissue Banarasi Saree",
+   "category": "Banaras Sarees",
+   "sub_category": "Tissue Banarasi",
+   "price": 9490,
+   "mrp": 13490,
+   "fabric": "Tissue with cutwork zari",
+   "color_name": "Ivory & Gold",
+   "color_hex": "#EFE4D2",
+   "variants": [
+    {
+     "name": "Ivory & Gold",
+     "hex": "#EFE4D2"
+    },
+    {
+     "name": "Dusty Rose",
+     "hex": "#C9899B"
+    }
+   ],
+   "sizes": [
+    "Free Size"
+   ],
+   "images": [
+    "https://images.pexels.com/photos/15026766/pexels-photo-15026766.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/21881566/pexels-photo-21881566.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200"
+   ],
+   "weave_macro_image": "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "occasion": "Reception",
+   "rating": 4.6,
+   "reviews": 124,
+   "stock": 11,
+   "description": "Cutwork zari that leaves tiny open channels along the border, so the ivory tissue reads intricate rather than plain.",
+   "tags": [
+    "Staff Pick"
+   ],
+   "is_featured": false,
+   "is_new": false,
+   "includes_blouse_piece": true,
+   "fall_pico_available": true,
+   "custom_stitching_available": false,
+   "care": "Dry clean only. Store wrapped in muslin away from direct sunlight so the zari does not tarnish."
+  },
+  {
+   "id": "PB-PAV-001",
+   "name": "Langa Voni Half Saree",
+   "category": "Pattu Dresses",
+   "sub_category": "Langa Voni / Half Sarees",
+   "price": 7490,
+   "mrp": 10490,
+   "fabric": "Pattu silk with zari border",
+   "color_name": "Mango & Cream",
+   "color_hex": "#E0A82E",
+   "variants": [
+    {
+     "name": "Mango & Cream",
+     "hex": "#E0A82E"
+    },
+    {
+     "name": "Coral",
+     "hex": "#E07A5F"
+    }
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L"
+   ],
+   "images": [
+    "https://images.pexels.com/photos/34091727/pexels-photo-34091727.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/34077588/pexels-photo-34077588.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200"
+   ],
+   "weave_macro_image": "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "occasion": "Coming of age",
+   "rating": 4.8,
+   "reviews": 143,
+   "stock": 9,
+   "description": "Three-piece langa voni — pattu lehenga, matching voni with a 3-yard pallu, and a stitched ravike with adjustable backs.",
+   "style_note": "Made for a girl growing into it: the ravike is let out free for two years.",
+   "tags": [
+    "Bestseller",
+    "Half Sarees"
+   ],
+   "is_featured": true,
+   "is_new": false,
+   "includes_blouse_piece": false,
+   "fall_pico_available": false,
+   "custom_stitching_available": true,
+   "care": "Dry clean only. Store wrapped in muslin away from direct sunlight so the zari does not tarnish."
+  },
+  {
+   "id": "PB-PAV-002",
+   "name": "Pavadai Dhavani Silk Set",
+   "category": "Pattu Dresses",
+   "sub_category": "Pattu Pavadai",
+   "price": 4290,
+   "mrp": 5990,
+   "fabric": "Pattu silk (kids)",
+   "color_name": "Sky & Gold",
+   "color_hex": "#8FA9C7",
+   "variants": [
+    {
+     "name": "Sky & Gold",
+     "hex": "#8FA9C7"
+    },
+    {
+     "name": "Rose",
+     "hex": "#D98BA0"
+    }
+   ],
+   "sizes": [
+    "2-3Y",
+    "4-5Y",
+    "6-7Y",
+    "8-9Y",
+    "10-11Y"
+   ],
+   "images": [
+    "https://images.pexels.com/photos/34076976/pexels-photo-34076976.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/34077589/pexels-photo-34077589.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/12081258/pexels-photo-12081258.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200"
+   ],
+   "weave_macro_image": "https://images.pexels.com/photos/12081258/pexels-photo-12081258.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "occasion": "Blessing ceremony",
+   "rating": 4.7,
+   "reviews": 188,
+   "stock": 16,
+   "description": "Little-girl pavadai with a soft zari dhavani and an elasticated waist that survives an entire function of hugs.",
+   "tags": [
+    "Kids",
+    "New In",
+    "Half Sarees"
+   ],
+   "is_featured": false,
+   "is_new": true,
+   "includes_blouse_piece": false,
+   "fall_pico_available": false,
+   "custom_stitching_available": true,
+   "care": "Dry clean only. Store wrapped in muslin away from direct sunlight so the zari does not tarnish."
+  },
+  {
+   "id": "PB-PAV-003",
+   "name": "Anarkali Pattu Dress with Dupatta",
+   "category": "Pattu Dresses",
+   "sub_category": "Silk Anarkalis",
+   "price": 9890,
+   "mrp": 13990,
+   "fabric": "Silk tissue + aari yoke",
+   "color_name": "Deep Maroon",
+   "color_hex": "#6A0F2A",
+   "variants": [
+    {
+     "name": "Deep Maroon",
+     "hex": "#6A0F2A"
+    },
+    {
+     "name": "Indigo",
+     "hex": "#26415E"
+    }
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "images": [
+    "https://images.pexels.com/photos/12992077/pexels-photo-12992077.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/8770996/pexels-photo-8770996.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200"
+   ],
+   "weave_macro_image": "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "occasion": "Sangeet",
+   "rating": 4.9,
+   "reviews": 101,
+   "stock": 6,
+   "description": "56-inch silk anarkali with 24 kali panels, a hand-aari yoke and a net dupatta with a hand-knotted tassel.",
+   "style_note": "Floor length is stitched to your measurement — add your height at checkout.",
+   "tags": [
+    "Hand Embroidered",
+    "Made to Measure"
+   ],
+   "is_featured": true,
+   "is_new": false,
+   "includes_blouse_piece": false,
+   "fall_pico_available": false,
+   "custom_stitching_available": true,
+   "care": "Dry clean only. Store wrapped in muslin away from direct sunlight so the zari does not tarnish."
+  },
+  {
+   "id": "PB-PAV-004",
+   "name": "Kanchi Pavadai with Bhavanasi",
+   "category": "Pattu Dresses",
+   "sub_category": "Pattu Pavadai",
+   "price": 6790,
+   "mrp": 9290,
+   "fabric": "Pattu silk, korvai border",
+   "color_name": "Parrot Green",
+   "color_hex": "#166534",
+   "variants": [
+    {
+     "name": "Parrot Green",
+     "hex": "#166534"
+    },
+    {
+     "name": "Rose",
+     "hex": "#D98BA0"
+    }
+   ],
+   "sizes": [
+    "2-3Y",
+    "4-5Y",
+    "6-7Y",
+    "8-9Y",
+    "10-11Y"
+   ],
+   "images": [
+    "https://images.pexels.com/photos/34077589/pexels-photo-34077589.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/33824984/pexels-photo-33824984.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200"
+   ],
+   "weave_macro_image": "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "occasion": "Namakaranam",
+   "rating": 4.8,
+   "reviews": 74,
+   "stock": 12,
+   "is_featured": false,
+   "is_new": true,
+   "description": "Three-piece pavadai with a korvai-bordered lehenga, a stitched choli and a 2.5 m bhavanasi with a hand-knotted tassel.",
+   "tags": [
+    "Kids",
+    "Handwoven",
+    "Half Sarees"
+   ],
+   "includes_blouse_piece": false,
+   "fall_pico_available": false,
+   "custom_stitching_available": true,
+   "care": "Dry clean only. Store wrapped in muslin away from direct sunlight so the zari does not tarnish."
+  },
+  {
+   "id": "PB-BAN-006",
+   "name": "Kadhuan Jangla Tissue Saree",
+   "category": "Banaras Sarees",
+   "sub_category": "Brocade Zari",
+   "price": 19990,
+   "mrp": 27490,
+   "fabric": "Kadhuan tissue with real zari",
+   "color_name": "Silver Mist",
+   "color_hex": "#9CA3AF",
+   "variants": [
+    {
+     "name": "Silver Mist",
+     "hex": "#9CA3AF"
+    },
+    {
+     "name": "Antique Gold",
+     "hex": "#C9A227"
+    }
+   ],
+   "sizes": [
+    "Free Size"
+   ],
+   "images": [
+    "https://images.pexels.com/photos/15026766/pexels-photo-15026766.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/21881566/pexels-photo-21881566.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200"
+   ],
+   "weave_macro_image": "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "occasion": "Reception",
+   "rating": 4.9,
+   "reviews": 66,
+   "stock": 5,
+   "is_featured": true,
+   "is_new": false,
+   "description": "A full jangla in kadhuan tissue — every motif an extra-weft, which is why the weaver asks for eleven days.",
+   "tags": [
+    "Handwoven",
+    "Pure Zari",
+    "Checked Sarees"
+   ],
+   "includes_blouse_piece": true,
+   "fall_pico_available": true,
+   "custom_stitching_available": false,
+   "care": "Dry clean only. Store wrapped in muslin away from direct sunlight so the zari does not tarnish."
+  },
+  {
+   "id": "PB-BLO-001",
+   "name": "Temple Gold Raw Silk Blouse",
+   "category": "Sarees",
+   "sub_category": "Blouses",
+   "price": 2290,
+   "mrp": 3190,
+   "fabric": "Raw silk, zari cuff",
+   "color_name": "Deep Maroon",
+   "color_hex": "#5C0F1C",
+   "variants": [
+    {
+     "name": "Deep Maroon",
+     "hex": "#5C0F1C"
+    },
+    {
+     "name": "Antique Gold",
+     "hex": "#C9A227"
+    }
+   ],
+   "sizes": [
+    "34",
+    "36",
+    "38",
+    "40",
+    "42"
+   ],
+   "images": [
+    "https://images.pexels.com/photos/27575104/pexels-photo-27575104.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=1100",
+    "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200"
+   ],
+   "weave_macro_image": "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "occasion": "Wedding",
+   "rating": 4.8,
+   "reviews": 176,
+   "stock": 22,
+   "is_featured": false,
+   "is_new": false,
+   "tags": [
+    "Readymade",
+    "Blouses"
+   ],
+   "description": "Elbow-length sleeve, hidden hooks and a zari cuff. Boned and lined, so it holds under a heavy pattu.",
+   "style_note": "Sizes 34-42 are ready to ship; anything else is cut to your bust measurement in four days.",
+   "includes_blouse_piece": false,
+   "fall_pico_available": false,
+   "custom_stitching_available": true,
+   "care": "Dry clean only. Store wrapped in muslin away from direct sunlight so the zari does not tarnish."
+  },
+  {
+   "id": "PB-BLO-002",
+   "name": "Kanjivaram Bridal Blouse",
+   "category": "Sarees",
+   "sub_category": "Blouses",
+   "price": 3190,
+   "mrp": 4290,
+   "fabric": "Kanjivaram silk brocade",
+   "color_name": "Antique Red",
+   "color_hex": "#8C2B2B",
+   "variants": [
+    {
+     "name": "Antique Red",
+     "hex": "#8C2B2B"
+    },
+    {
+     "name": "Temple Green",
+     "hex": "#1B5E4B"
+    }
+   ],
+   "sizes": [
+    "34",
+    "36",
+    "38",
+    "40",
+    "42"
+   ],
+   "images": [
+    "https://images.pexels.com/photos/25389117/pexels-photo-25389117.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=1100",
+    "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200"
+   ],
+   "weave_macro_image": "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "occasion": "Wedding",
+   "rating": 4.9,
+   "reviews": 94,
+   "stock": 9,
+   "is_featured": false,
+   "is_new": false,
+   "tags": [
+    "Made to Measure",
+    "Blouses",
+    "Zari & Brocade"
+   ],
+   "description": "Heavy zari brocade cut to match our Kanjivarams, with a deep back and a hook-and-eye placket.",
+   "includes_blouse_piece": false,
+   "fall_pico_available": false,
+   "custom_stitching_available": true,
+   "care": "Dry clean only. Store wrapped in muslin away from direct sunlight so the zari does not tarnish."
+  },
+  {
+   "id": "PB-BLO-003",
+   "name": "Petal Sleeve Organza Blouse",
+   "category": "Sarees",
+   "sub_category": "Blouses",
+   "price": 1490,
+   "mrp": 2090,
+   "fabric": "Organza with shantoon lining",
+   "color_name": "Powder Blue",
+   "color_hex": "#8FA9C7",
+   "variants": [
+    {
+     "name": "Powder Blue",
+     "hex": "#8FA9C7"
+    },
+    {
+     "name": "Ivory",
+     "hex": "#EFE4D2"
+    }
+   ],
+   "sizes": [
+    "34",
+    "36",
+    "38",
+    "40",
+    "42"
+   ],
+   "images": [
+    "https://images.pexels.com/photos/15026766/pexels-photo-15026766.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=1100",
+    "https://images.pexels.com/photos/12081258/pexels-photo-12081258.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200"
+   ],
+   "weave_macro_image": "https://images.pexels.com/photos/12081258/pexels-photo-12081258.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "occasion": "Reception",
+   "rating": 4.6,
+   "reviews": 63,
+   "stock": 15,
+   "is_featured": false,
+   "is_new": true,
+   "tags": [
+    "New In",
+    "Blouses"
+   ],
+   "description": "Sheer organza with petal sleeves and a full shantoon lining so it never reads see-through on camera.",
+   "includes_blouse_piece": false,
+   "fall_pico_available": false,
+   "custom_stitching_available": true,
+   "care": "Dry clean only. Store wrapped in muslin away from direct sunlight so the zari does not tarnish."
+  },
+  {
+   "id": "PB-WOV-001",
+   "name": "Bespoke Handloom Saree — Built by You",
+   "category": "Sarees",
+   "sub_category": "Custom Loom Order",
+   "price": 32970,
+   "mrp": 41990,
+   "fabric": "Selected at the loom",
+   "color_name": "Crimson & Gold",
+   "color_hex": "#6B0F1A",
+   "variants": [
+    {
+     "name": "Crimson & Gold",
+     "hex": "#6B0F1A"
+    },
+    {
+     "name": "Monsoon Teal",
+     "hex": "#1B5E4B"
+    },
+    {
+     "name": "Champagne Tissue",
+     "hex": "#E5B4A0"
+    }
+   ],
+   "sizes": [
+    "Free Size"
+   ],
+   "images": [
+    "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/12081258/pexels-photo-12081258.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/20531147/pexels-photo-20531147.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200"
+   ],
+   "weave_macro_image": "https://images.pexels.com/photos/35285958/pexels-photo-35285958.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "occasion": "Made to order",
+   "rating": 4.9,
+   "reviews": 57,
+   "stock": 40,
+   "is_featured": true,
+   "is_new": false,
+   "description": "Choose a body, a border and a pallu. We put your name on the warp and the loom starts the day your UPI clears. Shown price is the default Rani + Temple + Tissue build; the loom service reprices every combination.",
+   "style_note": "Priced per layer by the loom service — never from the client. Real range ₹12,970 – ₹34,470, 12–34 days on the frame.",
+   "tags": [
+    "Made to Measure",
+    "Handloom Mark"
+   ],
+   "includes_blouse_piece": true,
+   "fall_pico_available": true,
+   "custom_stitching_available": true,
+   "care": "Dry clean only. Store wrapped in muslin away from direct sunlight so the zari does not tarnish."
+  }
+ ],
+ "coupons": [
+  {
+   "code": "PRIYA10",
+   "kind": "pct",
+   "value": 10.0,
+   "min_order": 2000.0,
+   "label": "10% off above ₹2,000"
+  },
+  {
+   "code": "FIRSTSTITCH",
+   "kind": "flat",
+   "value": 500.0,
+   "min_order": 3000.0,
+   "label": "₹500 off above ₹3,000"
+  },
+  {
+   "code": "ZARI2500",
+   "kind": "flat",
+   "value": 2500.0,
+   "min_order": 20000.0,
+   "label": "₹2,500 off on silk above ₹20,000"
+  },
+  {
+   "code": "UPI50",
+   "kind": "flat",
+   "value": 50.0,
+   "min_order": 1000.0,
+   "label": "₹50 instant UPI cashback"
+  }
+ ],
+ "weave_parts": [
+  {
+   "id": "WP-BODY-RANI",
+   "kind": "body",
+   "name": "Kanchi Rani Pattu",
+   "fabric": "Mulberry silk, 980 GSM",
+   "hex": "#6B0F1A",
+   "hex_secondary": "#D4AF37",
+   "price": 18490,
+   "weight_gsm": 980,
+   "loom_days": 21,
+   "image": "https://images.pexels.com/photos/17152210/pexels-photo-17152210.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=900",
+   "blurb": "Pit-loomed in Kanchipuram. Heavy, opaque, sounds like rain when it moves.",
+   "sort_order": 1
+  },
+  {
+   "id": "WP-BODY-KATAN",
+   "kind": "body",
+   "name": "Banaras Katan",
+   "fabric": "Katan silk, jangla jaal",
+   "hex": "#4A1F2B",
+   "hex_secondary": "#C9A227",
+   "price": 14490,
+   "weight_gsm": 760,
+   "loom_days": 16,
+   "image": "https://images.pexels.com/photos/12992077/pexels-photo-12992077.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=900",
+   "blurb": "Vines edge to edge off Madanpura jacquard cards.",
+   "sort_order": 2
+  },
+  {
+   "id": "WP-BODY-TANCHOI",
+   "kind": "body",
+   "name": "Tanchoi Myrtle",
+   "fabric": "Reversible tanchoi silk",
+   "hex": "#1B5E4B",
+   "hex_secondary": "#D9B382",
+   "price": 16990,
+   "weight_gsm": 700,
+   "loom_days": 18,
+   "image": "https://images.pexels.com/photos/39164375/pexels-photo-39164375.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=900",
+   "blurb": "No floats on the reverse — both sides wearable.",
+   "sort_order": 3
+  },
+  {
+   "id": "WP-BODY-TISSUE",
+   "kind": "body",
+   "name": "Camelia Tissue",
+   "fabric": "Tissue silk, cutwork zari",
+   "hex": "#E5B4A0",
+   "hex_secondary": "#D4AF37",
+   "price": 8490,
+   "weight_gsm": 340,
+   "loom_days": 9,
+   "image": "https://images.pexels.com/photos/28943670/pexels-photo-28943670.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=900",
+   "blurb": "Airy and metallic; reads champagne under string lights.",
+   "sort_order": 4
+  },
+  {
+   "id": "WP-BRDR-TEMPLE",
+   "kind": "border",
+   "name": "Peacock Meroon Temple",
+   "fabric": "Korvai interlocked border",
+   "hex": "#8B1522",
+   "hex_secondary": "#D4AF37",
+   "price": 6490,
+   "weight_gsm": 240,
+   "loom_days": 6,
+   "image": "https://images.pexels.com/photos/29049398/pexels-photo-29049398.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=900",
+   "blurb": "Four-inch temple korvai with mayil butis in pure zari.",
+   "sort_order": 1
+  },
+  {
+   "id": "WP-BRDR-ANTIQUE",
+   "kind": "border",
+   "name": "Antique Gold Zari",
+   "fabric": "Real zari, 3-inch",
+   "hex": "#A8841C",
+   "hex_secondary": "#F4E3B8",
+   "price": 4990,
+   "weight_gsm": 180,
+   "loom_days": 4,
+   "image": "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=900",
+   "blurb": "Tarnish-prone, which is exactly how you tell real zari.",
+   "sort_order": 2
+  },
+  {
+   "id": "WP-BRDR-JANGALA",
+   "kind": "border",
+   "name": "Jangla Meenakari",
+   "fabric": "Woven floral jaal",
+   "hex": "#1E3A8A",
+   "hex_secondary": "#D4AF37",
+   "price": 5790,
+   "weight_gsm": 210,
+   "loom_days": 5,
+   "image": "https://images.pexels.com/photos/12081258/pexels-photo-12081258.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=900",
+   "blurb": "Banarasi creepers running the full five metres.",
+   "sort_order": 3
+  },
+  {
+   "id": "WP-BRDR-NARROW",
+   "kind": "border",
+   "name": "Narrow Ruga Chikan",
+   "fabric": "Contrast satin piping",
+   "hex": "#B76E79",
+   "hex_secondary": "#FAF6F0",
+   "price": 2490,
+   "weight_gsm": 90,
+   "loom_days": 2,
+   "image": "https://images.pexels.com/photos/4614119/pexels-photo-4614119.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=900",
+   "blurb": "A one-inch line for people who want the body to speak.",
+   "sort_order": 4
+  },
+  {
+   "id": "WP-PALLU-TISSUE",
+   "kind": "pallu",
+   "name": "Rich Tissue Brocade",
+   "fabric": "Five-brocade aanchal",
+   "hex": "#D4AF37",
+   "hex_secondary": "#6B0F1A",
+   "price": 7990,
+   "weight_gsm": 300,
+   "loom_days": 7,
+   "image": "https://images.pexels.com/photos/20531147/pexels-photo-20531147.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=900",
+   "blurb": "Five butis per square span — the workhorse of a wedding pallu.",
+   "sort_order": 1
+  },
+  {
+   "id": "WP-PALLU-COIN",
+   "kind": "pallu",
+   "name": "Temple Coin Border",
+   "fabric": "Kadhuan sipu work",
+   "hex": "#C9A227",
+   "hex_secondary": "#4A1F2B",
+   "price": 6790,
+   "weight_gsm": 260,
+   "loom_days": 6,
+   "image": "https://images.pexels.com/photos/18359546/pexels-photo-18359546.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=900",
+   "blurb": "Hand-inserted coins across a 24-inch aanchal.",
+   "sort_order": 2
+  },
+  {
+   "id": "WP-PALLU-ANULAKSHMI",
+   "kind": "pallu",
+   "name": "Anulakshmi Ganga-Pallu",
+   "fabric": "Alternating zari strips",
+   "hex": "#8B1522",
+   "hex_secondary": "#E5B4A0",
+   "price": 9490,
+   "weight_gsm": 330,
+   "loom_days": 9,
+   "image": "https://images.pexels.com/photos/34621854/pexels-photo-34621854.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=900",
+   "blurb": "River-and-bank stripes only Kanchi weavers set.",
+   "sort_order": 3
+  },
+  {
+   "id": "WP-PALLU-PLAIN",
+   "kind": "pallu",
+   "name": "Self Tonal Pallu",
+   "fabric": "Body weave, no extra weft",
+   "hex": "#6B0F1A",
+   "hex_secondary": "#8B1522",
+   "price": 1990,
+   "weight_gsm": 140,
+   "loom_days": 2,
+   "image": "https://images.pexels.com/photos/37715980/pexels-photo-37715980.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=900",
+   "blurb": "For a quiet saree. Cheapest way to shorten the loom time.",
+   "sort_order": 4
+  }
+ ],
+ "editorial": {
+  "store": {
+   "city": "Proddatur",
+   "state": "Andhra Pradesh",
+   "label": "Proddatur, Andhra Pradesh",
+   "address": "No. 42, Old Bus Stand Road, Proddatur, Andhra Pradesh 516360",
+   "phone": "+91 83093 55542",
+   "hours": "Mon-Sat, 10:00-20:00 IST",
+   "maps_query": "Proddatur, Andhra Pradesh",
+   "wafer": "In-store trials are walk-in. Bridal fittings are by appointment."
+  },
+  "hero": {
+   "image": "https://images.pexels.com/photos/4427652/pexels-photo-4427652.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1800&h=1100",
+   "fallback_images": [
+    "https://images.pexels.com/photos/4427641/pexels-photo-4427641.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1800&h=1100",
+    "https://images.pexels.com/photos/33276443/pexels-photo-33276443.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1800&h=1100"
+   ],
+   "headline": "Woven for the Divine.",
+   "location": "Proddatur, Andhra Pradesh",
+   "ticker": [
+    "TRY THE LOOK",
+    "PURE ZARI",
+    "BRIDAL",
+    "PATTU SAREES",
+    "BANARASI",
+    "LEHENGAS"
+   ]
+  },
+  "moods": [
+   {
+    "key": "wedding-edit",
+    "label": "WEDDING EDIT",
+    "title": "Wedding Edit",
+    "caption": "Shot silks for the muhurtham",
+    "product_id": "PB-PAT-001",
+    "image": "https://images.pexels.com/photos/17152210/pexels-photo-17152210.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "hex": "#5C0F1C"
+   },
+   {
+    "key": "kanchipuram-icons",
+    "label": "KANCHIPURAM ICONS",
+    "title": "Kanchipuram Icons",
+    "caption": "Korvai borders, three shuttles",
+    "product_id": "PB-PAT-003",
+    "image": "https://images.pexels.com/photos/29049398/pexels-photo-29049398.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "hex": "#B8860B"
+   },
+   {
+    "key": "banarasi-heirlooms",
+    "label": "BANARASI HEIRLOOMS",
+    "title": "Banarasi Heirlooms",
+    "caption": "Kadhuan butis from Madanpura",
+    "product_id": "PB-BAN-002",
+    "image": "https://images.pexels.com/photos/12992077/pexels-photo-12992077.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "hex": "#4A1F2B"
+   },
+   {
+    "key": "pattu-dresses",
+    "label": "PATTU DRESSES",
+    "title": "Pattu Dresses",
+    "caption": "Langa voni and pavadai sets",
+    "product_id": "PB-PAV-001",
+    "image": "https://images.pexels.com/photos/34091727/pexels-photo-34091727.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "hex": "#C99A2E"
+   },
+   {
+    "key": "bridal-lehengas",
+    "label": "BRIDAL LEHENGAS",
+    "title": "Bridal Lehengas",
+    "caption": "Zardozi under a full can-can",
+    "product_id": "PB-LEH-001",
+    "image": "https://images.pexels.com/photos/8110411/pexels-photo-8110411.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "hex": "#8B1522"
+   },
+   {
+    "key": "festive-zari",
+    "label": "FESTIVE ZARI",
+    "title": "Festive Zari",
+    "caption": "Mirror work for a Sangeet night",
+    "product_id": "PB-LEH-002",
+    "image": "https://images.pexels.com/photos/16328174/pexels-photo-16328174.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "hex": "#C2185B"
+   }
+  ],
+  "looks": [
+   {
+    "key": "ivory-elephant",
+    "name": "Ivory Elephant",
+    "hero_product_id": "PB-PAT-001",
+    "blouse_product_id": "PB-BLO-001",
+    "blouse_price": 2290,
+    "image": "https://images.pexels.com/photos/17152210/pexels-photo-17152210.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "hue": "#5C0F1C",
+    "companions": [
+     {
+      "key": "choker",
+      "label": "Temple Gold Choker",
+      "detail": "Kundan, 14 g antique finish",
+      "price": 8400,
+      "image": "https://images.pexels.com/photos/15014986/pexels-photo-15014986.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     },
+     {
+      "key": "jhumkas",
+      "label": "Nagapada Jhumkas",
+      "detail": "Oxidised post, pearl fringe",
+      "price": 3400,
+      "image": "https://images.pexels.com/photos/25389117/pexels-photo-25389117.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     },
+     {
+      "key": "otttiyanam",
+      "label": "Ottiyanam Waist Belt",
+      "detail": "Adjustable temple work",
+      "price": 5900,
+      "image": "https://images.pexels.com/photos/27155546/pexels-photo-27155546.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     },
+     {
+      "key": "bangles",
+      "label": "Kanchi Bangle Set",
+      "detail": "Six glass, two gold-tone",
+      "price": 2650,
+      "image": "https://images.pexels.com/photos/21881566/pexels-photo-21881566.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     }
+    ]
+   },
+   {
+    "key": "meenakshi-rose",
+    "name": "Meenakshi Rose",
+    "hero_product_id": "PB-PAT-005",
+    "blouse_product_id": "PB-BLO-002",
+    "blouse_price": 2290,
+    "image": "https://images.pexels.com/photos/25389117/pexels-photo-25389117.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "hue": "#D98BA0",
+    "companions": [
+     {
+      "key": "choker",
+      "label": "Rose Quartz Choker",
+      "detail": "Uncut stones, gold vermeil",
+      "price": 7200,
+      "image": "https://images.pexels.com/photos/15026766/pexels-photo-15026766.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     },
+     {
+      "key": "jhumkas",
+      "label": "Pearl Chandbali",
+      "detail": "Freshwater drop",
+      "price": 2800,
+      "image": "https://images.pexels.com/photos/6842791/pexels-photo-6842791.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     },
+     {
+      "key": "otttiyanam",
+      "label": "Drape Chain",
+      "detail": "Worn over the pallu",
+      "price": 2100,
+      "image": "https://images.pexels.com/photos/34621854/pexels-photo-34621854.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     },
+     {
+      "key": "bangles",
+      "label": "Rough Diamond Pair",
+      "detail": "Gift boxed",
+      "price": 4200,
+      "image": "https://images.pexels.com/photos/34077588/pexels-photo-34077588.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     }
+    ]
+   },
+   {
+    "key": "monsoon-teal",
+    "name": "Monsoon Teal",
+    "hero_product_id": "PB-BAN-004",
+    "blouse_product_id": "PB-BLO-003",
+    "blouse_price": 1490,
+    "image": "https://images.pexels.com/photos/39164375/pexels-photo-39164375.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "hue": "#1B5E4B",
+    "companions": [
+     {
+      "key": "choker",
+      "label": "Jangla Collar",
+      "detail": "Tonal beads, hook clasp",
+      "price": 6100,
+      "image": "https://images.pexels.com/photos/27575104/pexels-photo-27575104.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     },
+     {
+      "key": "jhumkas",
+      "label": "Peacock Drops",
+      "detail": "Meenakari enamel",
+      "price": 3900,
+      "image": "https://images.pexels.com/photos/37715980/pexels-photo-37715980.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     },
+     {
+      "key": "otttiyanam",
+      "label": "Kamarbandh",
+      "detail": "Beaded, two tone",
+      "price": 3200,
+      "image": "https://images.pexels.com/photos/1322993/pexels-photo-1322993.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     },
+     {
+      "key": "bangles",
+      "label": "Pastel Lac Dozen",
+      "detail": "Hand dipped",
+      "price": 1450,
+      "image": "https://images.pexels.com/photos/33824984/pexels-photo-33824984.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     }
+    ]
+   },
+   {
+    "key": "palace-check",
+    "name": "Palace Check",
+    "hero_product_id": "PB-SAR-004",
+    "blouse_product_id": "PB-BLO-001",
+    "blouse_price": 2290,
+    "image": "https://images.pexels.com/photos/37706758/pexels-photo-37706758.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "hue": "#B4552D",
+    "companions": [
+     {
+      "key": "choker",
+      "label": "Ilkal Bead Choker",
+      "detail": "Hand knotted",
+      "price": 2400,
+      "image": "https://images.pexels.com/photos/34076976/pexels-photo-34076976.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     },
+     {
+      "key": "jhumkas",
+      "label": "Brass Bell Jhumkas",
+      "detail": "Traditional cast",
+      "price": 1650,
+      "image": "https://images.pexels.com/photos/8770996/pexels-photo-8770996.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     },
+     {
+      "key": "otttiyanam",
+      "label": "Kasuti Waist Band",
+      "detail": "Chikkan work",
+      "price": 2200,
+      "image": "https://images.pexels.com/photos/39164312/pexels-photo-39164312.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     },
+     {
+      "key": "bangles",
+      "label": "White Shell Set",
+      "detail": "Six pairs",
+      "price": 950,
+      "image": "https://images.pexels.com/photos/34091706/pexels-photo-34091706.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     }
+    ]
+   },
+   {
+    "key": "kanchi-rani",
+    "name": "Kanchi Rani",
+    "hero_product_id": "PB-PAT-004",
+    "blouse_product_id": "PB-BLO-002",
+    "blouse_price": 2290,
+    "image": "https://images.pexels.com/photos/27575104/pexels-photo-27575104.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "hue": "#1E3A8A",
+    "companions": [
+     {
+      "key": "choker",
+      "label": "Nine-Malai Choker",
+      "detail": "Layered temple gold",
+      "price": 12800,
+      "image": "https://images.pexels.com/photos/16328174/pexels-photo-16328174.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     },
+     {
+      "key": "jhumkas",
+      "label": "Kundan Chandelier",
+      "detail": "Bridal weight",
+      "price": 6400,
+      "image": "https://images.pexels.com/photos/8110411/pexels-photo-8110411.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     },
+     {
+      "key": "otttiyanam",
+      "label": "Vaddanam",
+      "detail": "Kundan centre, pearl border",
+      "price": 9600,
+      "image": "https://images.pexels.com/photos/25811178/pexels-photo-25811178.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     },
+     {
+      "key": "bangles",
+      "label": "Bridal Red Set",
+      "detail": "Glass, felt lined",
+      "price": 3100,
+      "image": "https://images.pexels.com/photos/35872916/pexels-photo-35872916.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     }
+    ]
+   },
+   {
+    "key": "bengal-garden",
+    "name": "Bengal Garden",
+    "hero_product_id": "PB-SAR-003",
+    "blouse_product_id": "PB-BLO-003",
+    "blouse_price": 1490,
+    "image": "https://images.pexels.com/photos/28943670/pexels-photo-28943670.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "hue": "#5B2333",
+    "companions": [
+     {
+      "key": "choker",
+      "label": "Aari Thread Collar",
+      "detail": "Sequin scatter",
+      "price": 3800,
+      "image": "https://images.pexels.com/photos/35521738/pexels-photo-35521738.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     },
+     {
+      "key": "jhumkas",
+      "label": "Dew Drop Crystal",
+      "detail": "Lightweight, all night",
+      "price": 1950,
+      "image": "https://images.pexels.com/photos/21881566/pexels-photo-21881566.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     },
+     {
+      "key": "otttiyanam",
+      "label": "Ribbon Belt",
+      "detail": "Satin, self bow",
+      "price": 1400,
+      "image": "https://images.pexels.com/photos/15026766/pexels-photo-15026766.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     },
+     {
+      "key": "bangles",
+      "label": "Metallic Cuff",
+      "detail": "Pair, boxed",
+      "price": 2600,
+      "image": "https://images.pexels.com/photos/34077589/pexels-photo-34077589.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     }
+    ]
+   },
+   {
+    "key": "tissue-noor",
+    "name": "Tissue Noor",
+    "hero_product_id": "PB-BAN-003",
+    "blouse_product_id": "PB-BLO-003",
+    "blouse_price": 1490,
+    "image": "https://images.pexels.com/photos/6842791/pexels-photo-6842791.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "hue": "#E5B4A0",
+    "companions": [
+     {
+      "key": "choker",
+      "label": "Cutwork Collar",
+      "detail": "Silver mist finish",
+      "price": 5400,
+      "image": "https://images.pexels.com/photos/12992077/pexels-photo-12992077.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     },
+     {
+      "key": "jhumkas",
+      "label": "Tissue Drop Earrings",
+      "detail": "Matching zari",
+      "price": 2900,
+      "image": "https://images.pexels.com/photos/37715980/pexels-photo-37715980.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     },
+     {
+      "key": "otttiyanam",
+      "label": "Pearl Strand Belt",
+      "detail": "Double row",
+      "price": 4800,
+      "image": "https://images.pexels.com/photos/27155546/pexels-photo-27155546.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     },
+     {
+      "key": "bangles",
+      "label": "Champagne Bangles",
+      "detail": "Set of eight",
+      "price": 1900,
+      "image": "https://images.pexels.com/photos/38796456/pexels-photo-38796456.png?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     }
+    ]
+   },
+   {
+    "key": "gadwal-morning",
+    "name": "Gadwal Morning",
+    "hero_product_id": "PB-PAT-002",
+    "blouse_product_id": "PB-BLO-001",
+    "blouse_price": 2290,
+    "image": "https://images.pexels.com/photos/34621854/pexels-photo-34621854.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "hue": "#3F6B4C",
+    "companions": [
+     {
+      "key": "choker",
+      "label": "Rudraksha Long Hara",
+      "detail": "Hand knotted",
+      "price": 3300,
+      "image": "https://images.pexels.com/photos/17152210/pexels-photo-17152210.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     },
+     {
+      "key": "jhumkas",
+      "label": "Earthen Bell Pair",
+      "detail": "Oxidised",
+      "price": 1250,
+      "image": "https://images.pexels.com/photos/1322993/pexels-photo-1322993.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     },
+     {
+      "key": "otttiyanam",
+      "label": "Cotton Kamarbandh",
+      "detail": "Woven, tasselled",
+      "price": 1700,
+      "image": "https://images.pexels.com/photos/39164312/pexels-photo-39164312.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     },
+     {
+      "key": "bangles",
+      "label": "Wood Bangle Set",
+      "detail": "Sandalwood tone",
+      "price": 1100,
+      "image": "https://images.pexels.com/photos/33824984/pexels-photo-33824984.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=500&h=620"
+     }
+    ]
+   }
+  ],
+  "pick_a_silk": [
+   {
+    "key": "palace-check",
+    "name": "Palace Check",
+    "product_id": "PB-SAR-004",
+    "color": "#B4552D",
+    "model": "https://images.pexels.com/photos/37706758/pexels-photo-37706758.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "note": "Ilkal handloom"
+   },
+   {
+    "key": "bengal-garden",
+    "name": "Bengal Garden",
+    "product_id": "PB-SAR-003",
+    "color": "#5B2333",
+    "model": "https://images.pexels.com/photos/28943670/pexels-photo-28943670.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "note": "Aari yoke, satin chiffon"
+   },
+   {
+    "key": "kanchi-rani",
+    "name": "Kanchi Rani",
+    "product_id": "PB-PAT-004",
+    "color": "#1E3A8A",
+    "model": "https://images.pexels.com/photos/27575104/pexels-photo-27575104.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "note": "980 GSM mulberry"
+   },
+   {
+    "key": "meena-blue",
+    "name": "Meena Indigo",
+    "product_id": "PB-SAR-002",
+    "color": "#2B3A67",
+    "model": "https://images.pexels.com/photos/37715980/pexels-photo-37715980.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "note": "Georgette shadow jaali"
+   },
+   {
+    "key": "camelia",
+    "name": "Camelia Tissue",
+    "product_id": "PB-BAN-003",
+    "color": "#E5B4A0",
+    "model": "https://images.pexels.com/photos/6842791/pexels-photo-6842791.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "note": "Cutwork zari"
+   },
+   {
+    "key": "rameswaram",
+    "name": "Rameswaram",
+    "product_id": "PB-PAT-003",
+    "color": "#B8860B",
+    "model": "https://images.pexels.com/photos/29049398/pexels-photo-29049398.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "note": "Temple island border"
+   },
+   {
+    "key": "gadwal-fern",
+    "name": "Gadwal Fern",
+    "product_id": "PB-PAT-002",
+    "color": "#3F6B4C",
+    "model": "https://images.pexels.com/photos/34621854/pexels-photo-34621854.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "note": "Silk-cotton body"
+   },
+   {
+    "key": "kadhuan-silver",
+    "name": "Kadhuan Silver",
+    "product_id": "PB-BAN-002",
+    "color": "#6E7B8A",
+    "model": "https://images.pexels.com/photos/12992077/pexels-photo-12992077.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "note": "Extra-weft butis"
+   }
+  ],
+  "moods_tagline": "Woven by hand, worn for a lifetime.",
+  "rail": [
+   "PB-PAT-001",
+   "PB-BAN-001",
+   "PB-SAR-002",
+   "PB-LEH-002",
+   "PB-PAT-002",
+   "PB-BAN-004",
+   "PB-SAR-001",
+   "PB-LEH-003",
+   "PB-BLO-001",
+   "PB-BLO-003"
+  ],
+  "rack_filters": [
+   {
+    "key": "all",
+    "label": "All pieces",
+    "product_ids": [
+     "PB-PAT-001",
+     "PB-BAN-001",
+     "PB-SAR-002",
+     "PB-LEH-002",
+     "PB-PAT-002",
+     "PB-BAN-004",
+     "PB-SAR-001",
+     "PB-LEH-003",
+     "PB-BLO-001",
+     "PB-BLO-003"
+    ]
+   },
+   {
+    "key": "silk-sarees",
+    "label": "Silk Sarees",
+    "product_ids": [
+     "PB-PAT-001",
+     "PB-PAT-002",
+     "PB-BAN-001",
+     "PB-SAR-002",
+     "PB-BAN-004",
+     "PB-SAR-001"
+    ]
+   },
+   {
+    "key": "half-sarees",
+    "label": "Half Sarees",
+    "product_ids": [
+     "PB-PAV-001",
+     "PB-PAV-002",
+     "PB-PAV-004"
+    ]
+   },
+   {
+    "key": "blouses",
+    "label": "Blouses",
+    "product_ids": [
+     "PB-BLO-001",
+     "PB-BLO-002",
+     "PB-BLO-003"
+    ]
+   },
+   {
+    "key": "checked",
+    "label": "Checked Sarees",
+    "product_ids": [
+     "PB-SAR-004",
+     "PB-BAN-006",
+     "PB-SAR-005"
+    ]
+   },
+   {
+    "key": "zari-brocade",
+    "label": "Zari & Brocade",
+    "product_ids": [
+     "PB-BAN-002",
+     "PB-BAN-001",
+     "PB-PAT-004",
+     "PB-PAT-003",
+     "PB-LEH-001"
+    ]
+   }
+  ],
+  "rack_captions": {
+   "explore": "Explore the collection",
+   "showcase": "Studio showcase imagery",
+   "location": "Proddatur, Andhra Pradesh"
+  },
+  "muse_film": {
+   "title": "Feel the drape",
+   "poster": "https://images.pexels.com/photos/4427641/pexels-photo-4427641.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1600&h=900",
+   "clip": "https://videos.pexels.com/video-files/39590453/16874697_1080_1920_60fps.mp4",
+   "poster_landscape": "https://images.pexels.com/photos/4427652/pexels-photo-4427652.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1600&h=900",
+   "caption": "Eleven minutes inside the Proddatur showroom, one bolt at a time.",
+   "location": "Proddatur, Andhra Pradesh",
+   "side_column_left": [
+    "https://images.pexels.com/photos/17152210/pexels-photo-17152210.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/28943670/pexels-photo-28943670.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/34621854/pexels-photo-34621854.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/12992077/pexels-photo-12992077.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/25389117/pexels-photo-25389117.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/39164375/pexels-photo-39164375.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200"
+   ],
+   "side_column_right": [
+    "https://images.pexels.com/photos/8110411/pexels-photo-8110411.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/16328174/pexels-photo-16328174.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/34091727/pexels-photo-34091727.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/27575104/pexels-photo-27575104.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/37706758/pexels-photo-37706758.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "https://images.pexels.com/photos/6842791/pexels-photo-6842791.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200"
+   ]
+  },
+  "reels": [
+   {
+    "key": "kanjivaram",
+    "number": "01",
+    "title": "Kanjivaram Korvai",
+    "caption": "Twenty-one days on a pit loom",
+    "fabric": "Pure mulberry silk",
+    "duration": "0:06",
+    "location": "Proddatur, Andhra Pradesh",
+    "product_id": "PB-PAT-001",
+    "poster": "https://images.pexels.com/photos/17152210/pexels-photo-17152210.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "clip": "https://videos.pexels.com/video-files/41358395/17735401_2160_3840_60fps.mp4",
+    "hue": "#5C0F1C"
+   },
+   {
+    "key": "banarasi",
+    "number": "02",
+    "title": "Kadhuan Banarasi",
+    "caption": "Every butis inserted by hand",
+    "fabric": "Brocade silk",
+    "duration": "0:07",
+    "location": "Proddatur, Andhra Pradesh",
+    "product_id": "PB-BAN-002",
+    "poster": "https://images.pexels.com/photos/12992077/pexels-photo-12992077.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "clip": "https://videos.pexels.com/video-files/38197128/16215662_2160_3840_60fps.mp4",
+    "hue": "#4A1F2B"
+   },
+   {
+    "key": "pattu-pavadai",
+    "number": "03",
+    "title": "Pattu Pavadai",
+    "caption": "Blessing-day silks",
+    "fabric": "Pattu with zari border",
+    "duration": "0:18",
+    "location": "Proddatur, Andhra Pradesh",
+    "product_id": "PB-PAV-002",
+    "poster": "https://images.pexels.com/photos/34091727/pexels-photo-34091727.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "clip": "https://videos.pexels.com/video-files/39590453/16874697_1080_1920_60fps.mp4",
+    "hue": "#C99A2E"
+   },
+   {
+    "key": "bridal",
+    "number": "04",
+    "title": "Bridal Zardozi",
+    "caption": "Sixteen panels, one can-can",
+    "fabric": "Raw silk, hand zardozi",
+    "duration": "0:10",
+    "location": "Proddatur, Andhra Pradesh",
+    "product_id": "PB-LEH-001",
+    "poster": "https://images.pexels.com/photos/8110411/pexels-photo-8110411.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "clip": "https://videos.pexels.com/video-files/41721571/17875463_2160_3840_30fps.mp4",
+    "hue": "#8B1522"
+   },
+   {
+    "key": "zari",
+    "number": "05",
+    "title": "Zari Under Light",
+    "caption": "How real gold thread reads",
+    "fabric": "Tissue with cutwork",
+    "duration": "0:27",
+    "location": "Proddatur, Andhra Pradesh",
+    "product_id": "PB-BAN-003",
+    "poster": "https://images.pexels.com/videos/6117521/pexels-photo-6117521.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=630",
+    "clip": "https://videos.pexels.com/video-files/6117521/6117521-hd_1078_1920_30fps.mp4",
+    "hue": "#B99AA6"
+   }
+  ],
+  "bridal": [
+   {
+    "key": "bridal-pattu",
+    "name": "Kanchi Korvai Temple",
+    "fabric": "Pure mulberry silk · 5-inch korvai pallu",
+    "product_id": "PB-PAT-001",
+    "image": "https://images.pexels.com/photos/17152210/pexels-photo-17152210.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "glow": "#D4AF37",
+    "discount": null
+   },
+   {
+    "key": "zardozi-lehenga",
+    "name": "Rajwada Zardozi Lehenga",
+    "fabric": "Raw silk · hand zardozi kalanjar",
+    "product_id": "PB-LEH-001",
+    "image": "https://images.pexels.com/photos/8110411/pexels-photo-8110411.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "glow": "#8B1522",
+    "discount": "BRIDAL10"
+   },
+   {
+    "key": "kalyanam",
+    "name": "Devasthanam Kalyanam",
+    "fabric": "Kanchipuram silk · island temple borders",
+    "product_id": "PB-PAT-003",
+    "image": "https://images.pexels.com/photos/29049398/pexels-photo-29049398.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "glow": "#C9A227",
+    "discount": null
+   },
+   {
+    "key": "velvet-muhurtham",
+    "name": "Zeenat Velvet Muhurtham",
+    "fabric": "Velvet · dabka and sitara aari",
+    "product_id": "PB-LEH-004",
+    "image": "https://images.pexels.com/photos/25811178/pexels-photo-25811178.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "glow": "#5B2333",
+    "discount": "GOWN15"
+   },
+   {
+    "key": "meenakshi",
+    "name": "Meenakshi Silk Mark",
+    "fabric": "980 GSM mulberry · 240 pallu motifs",
+    "product_id": "PB-PAT-004",
+    "image": "https://images.pexels.com/photos/27575104/pexels-photo-27575104.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "glow": "#1E3A8A",
+    "discount": null
+   },
+   {
+    "key": "jangla",
+    "name": "Varanasi Jangla Katan",
+    "fabric": "Katan silk · full vine jaal",
+    "product_id": "PB-BAN-001",
+    "image": "https://images.pexels.com/photos/12992077/pexels-photo-12992077.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1200",
+    "glow": "#A8841C",
+    "discount": "ZARI2500"
+   }
+  ],
+  "weave": {
+   "loom_image": "https://images.pexels.com/photos/35285958/pexels-photo-35285958.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1400&h=900",
+   "default": {
+    "body": "WP-BODY-RANI",
+    "border": "WP-BRDR-TEMPLE",
+    "pallu": "WP-PALLU-TISSUE"
+   }
+  },
+  "macros": {
+   "zari": "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "silk": "https://images.pexels.com/photos/12081258/pexels-photo-12081258.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "yarn": "https://images.pexels.com/photos/4614119/pexels-photo-4614119.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "roll": "https://images.pexels.com/photos/20531147/pexels-photo-20531147.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "shelf": "https://images.pexels.com/photos/18359546/pexels-photo-18359546.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+   "loom": "https://images.pexels.com/photos/35285958/pexels-photo-35285958.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1400&h=900",
+   "studio": "https://images.pexels.com/photos/17329670/pexels-photo-17329670.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1600&h=900"
+  }
+ },
+ "macros": {
+  "zari": "https://images.pexels.com/photos/4614231/pexels-photo-4614231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+  "silk": "https://images.pexels.com/photos/12081258/pexels-photo-12081258.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+  "yarn": "https://images.pexels.com/photos/4614119/pexels-photo-4614119.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+  "roll": "https://images.pexels.com/photos/20531147/pexels-photo-20531147.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200",
+  "shelf": "https://images.pexels.com/photos/18359546/pexels-photo-18359546.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=1200"
+ }
+}

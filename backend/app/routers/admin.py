@@ -1,0 +1,256 @@
+"""Protected admin console: session, order pipeline, catalog CRUD, logs."""
+
+from __future__ import annotations
+
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, status
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.config import settings
+from app.database import get_db
+from app.models import NotificationLog, Order, OrderStatus, Product, StockReservation, TRACK_FLOW, utcnow
+from app.schemas import (
+    AdminLoginIn,
+    AdminSessionOut,
+    NotificationOut,
+    OrderOut,
+    ProductIn,
+    ProductOut,
+    ProductPatch,
+    StatsOut,
+    StatusIn,
+)
+from app.services import signing, whatsapp
+from app.services.orders import DomainError, stats as compute_stats, transition
+from app.services import catalog
+
+router = APIRouter(tags=["admin"])
+
+
+def require_admin(authorization: Annotated[str | None, Header(alias="Authorization")] = None) -> str:
+    """Accepts ``Authorization: Bearer <jwt>`` (from /admin/login) or Basic auth."""
+    if not authorization:
+        raise HTTPException(
+            status.HTTP_401_UNAUTHORIZED, "Sign in with the studio password.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    scheme, _, token = authorization.partition(" ")
+    lowered = scheme.lower()
+    if lowered == "bearer":
+        ok, subject = signing.read_jwt(token)
+        if ok and subject == "admin":
+            return subject
+    if lowered == "basic":
+        import base64
+
+        try:
+            decoded = base64.b64decode(token).decode("utf-8")
+        except Exception:
+            decoded = ""
+        user, _, password = decoded.partition(":")
+        if user == "admin" and signing.check_admin_password(password):
+            return "admin"
+    raise HTTPException(
+        status.HTTP_401_UNAUTHORIZED, "Invalid or expired admin session.",
+        headers={"WWW-Authenticate": "Bearer"},
+    )
+
+
+@router.post("/login", response_model=AdminSessionOut)
+def login(payload: AdminLoginIn) -> AdminSessionOut:
+    if not signing.check_admin_password(payload.password):
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Wrong password.")
+    return AdminSessionOut(
+        token=signing.issue_jwt("admin"),
+        expires_in=settings.jwt_ttl,
+        mode="live" if settings.whatsapp_live_mode else "demo",
+    )
+
+
+@router.get("/orders", response_model=list[OrderOut])
+def list_orders(
+    _actor: str = Depends(require_admin),
+    db: Session = Depends(get_db),
+    status_filter: str = Query(default="", alias="status"),
+    limit: int = Query(default=60, ge=1, le=200),
+) -> list[OrderOut]:
+    stmt = select(Order).order_by(Order.created_at.desc()).limit(limit)
+    if status_filter:
+        stmt = stmt.where(Order.status == status_filter.upper())
+    return [OrderOut.model_validate(o) for o in db.scalars(stmt).all()]
+
+
+@router.patch("/orders/{order_id}/status", response_model=OrderOut)
+async def set_status(
+    order_id: str,
+    payload: StatusIn,
+    _actor: str = Depends(require_admin),
+    db: Session = Depends(get_db),
+) -> OrderOut:
+    order = db.get(Order, order_id.upper())
+    if order is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, f"Order {order_id} not found")
+    try:
+        order = transition(
+            db,
+            order,
+            payload.status.upper(),
+            actor="admin",
+            note=payload.note,
+            courier=payload.courier,
+        )
+    except DomainError as exc:
+        raise HTTPException(exc.code, exc.message) from exc
+
+    # Every customer-facing milestone fires its own WhatsApp update.
+    if payload.status.upper() in TRACK_FLOW[1:]:
+        try:
+            await whatsapp.send_customer_update(
+                db, order, payload.status.upper(), reason=payload.note, courier=payload.courier
+            )
+            db.commit()
+        except Exception:  # pragma: no cover
+            db.rollback()
+    return OrderOut.model_validate(order)
+
+
+@router.post("/orders/{order_id}/resend-alert")
+async def resend_alert(
+    order_id: str,
+    _actor: str = Depends(require_admin),
+    db: Session = Depends(get_db),
+) -> dict:
+    order = db.get(Order, order_id.upper())
+    if order is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, f"Order {order_id} not found")
+    token = signing.sign_verify_token(order.id)
+    verify_url = f"{settings.frontend_base_url.rstrip('/')}/#/verify/{order.id}?token={token}"
+    # Re-issuing a link must re-bind the stored fingerprint, otherwise the guard
+    # compares against the *original* token and rejects the fresh one. This also
+    # invalidates any earlier copy of the link that may have been forwarded.
+    if order.payment_status == "pending" and order.status in (
+        OrderStatus.PLACED,
+        OrderStatus.PAYMENT_REJECTED,
+    ):
+        order.verify_token_hash = signing.token_fingerprint(token)
+        order.verify_token_issued_at = utcnow()
+        order.verify_token_used_at = None
+    db.commit()
+    db.refresh(order)
+    log = await whatsapp.send_owner_alert(db, order, verify_url)
+    db.commit()
+    return {
+        "order_id": order.id,
+        "deep_link": log.deep_link,
+        "mode": log.mode,
+        "status": log.status,
+        "verify_url": verify_url,
+    }
+
+
+@router.get("/stats", response_model=StatsOut)
+def dashboard(_actor: str = Depends(require_admin), db: Session = Depends(get_db)) -> StatsOut:
+    from app.services.orders import sweep_expired_reservations
+
+    sweep_expired_reservations(db)
+    return StatsOut.model_validate(compute_stats(db))
+
+
+@router.get("/reservations", response_model=list[dict])
+def reservations(
+    _actor: str = Depends(require_admin),
+    db: Session = Depends(get_db),
+    live_only: bool = True,
+) -> list[dict]:
+    stmt = select(StockReservation).order_by(StockReservation.created_at.desc()).limit(80)
+    if live_only:
+        stmt = stmt.where(
+            StockReservation.completed.is_(False), StockReservation.released.is_(False)
+        )
+    return [
+        {
+            "reservation_id": r.id,
+            "order_id": r.order_id,
+            "amount": r.amount,
+            "utr": r.utr,
+            "seconds_left": r.seconds_left,
+            "expires_at": r.expires_at.isoformat(),
+            "released": r.released,
+            "completed": r.completed,
+            "release_reason": r.release_reason,
+            "lines": r.lines,
+        }
+        for r in db.scalars(stmt).all()
+    ]
+
+
+@router.get("/notifications", response_model=list[NotificationOut])
+def notifications(
+    _actor: str = Depends(require_admin),
+    db: Session = Depends(get_db),
+    order_id: str = "",
+    audience: str = "",
+    limit: int = Query(default=80, ge=1, le=300),
+) -> list[NotificationOut]:
+    stmt = select(NotificationLog).order_by(NotificationLog.created_at.desc()).limit(limit)
+    if order_id:
+        stmt = stmt.where(NotificationLog.order_id == order_id.upper())
+    if audience:
+        stmt = stmt.where(NotificationLog.audience == audience.lower())
+    return list(db.scalars(stmt).all())
+
+
+# --------------------------------------------------------------------------- #
+# Catalog CRUD
+# --------------------------------------------------------------------------- #
+@router.get("/products", response_model=list[ProductOut])
+def admin_products(
+    _actor: str = Depends(require_admin),
+    db: Session = Depends(get_db),
+    category: str = "",
+) -> list[ProductOut]:
+    stmt = select(Product).order_by(Product.category, Product.id)
+    rows = db.scalars(stmt).all()
+    return [
+        ProductOut.model_validate(p) for p in rows if not category or p.category == category
+    ]
+
+
+@router.post("/products", response_model=ProductOut, status_code=status.HTTP_201_CREATED)
+def create_product(
+    payload: ProductIn,
+    _actor: str = Depends(require_admin),
+    db: Session = Depends(get_db),
+) -> ProductOut:
+    data = payload.model_dump()
+    data["variants"] = [v.model_dump() for v in payload.variants]
+    product = catalog.upsert(db, data)
+    return ProductOut.model_validate(product)
+
+
+@router.patch("/products/{product_id}", response_model=ProductOut)
+def patch_product(
+    product_id: str,
+    payload: ProductPatch,
+    _actor: str = Depends(require_admin),
+    db: Session = Depends(get_db),
+) -> ProductOut:
+    product = catalog.get(db, product_id)
+    if product is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, f"Product {product_id} not found")
+    updates = {k: v for k, v in payload.model_dump().items() if v is not None}
+    product = catalog.upsert(db, {**updates, "id": product_id})
+    return ProductOut.model_validate(product)
+
+
+@router.delete("/products/{product_id}")
+def delete_product(
+    product_id: str,
+    _actor: str = Depends(require_admin),
+    db: Session = Depends(get_db),
+) -> dict:
+    if not catalog.remove(db, product_id):
+        raise HTTPException(status.HTTP_404_NOT_FOUND, f"Product {product_id} not found")
+    return {"deleted": product_id, "ok": True}
