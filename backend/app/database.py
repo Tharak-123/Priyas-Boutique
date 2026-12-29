@@ -93,7 +93,7 @@ def init_db(database_url: str | None = None) -> None:
             connection.execute(text("INSERT OR IGNORE INTO app_settings (key, value) VALUES ('maintenance_fee_per_order', '12'), ('maintenance_mode', 'false')"))
     else:
         with target.begin() as connection:
-            connection.execute(text("INSERT INTO app_settings (key, value) VALUES ('maintenance_fee_per_order', '12'), ('maintenance_mode', 'false') ON CONFLICT (key) DO NOTHING"))
+            connection.execute(text("INSERT INTO app_settings (key, value, updated_at) VALUES ('maintenance_fee_per_order', '12', CURRENT_TIMESTAMP), ('maintenance_mode', 'false', CURRENT_TIMESTAMP) ON CONFLICT (key) DO NOTHING"))
 
 
 def db_backend(database_url: str | None = None) -> str:
