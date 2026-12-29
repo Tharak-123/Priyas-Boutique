@@ -3,11 +3,11 @@ import type { Transition, Variants } from "framer-motion";
 
 /** iOS-style damped springs — the shared motion vocabulary of the app. */
 export const spring = {
-  sheet: { type: "spring", stiffness: 320, damping: 30, mass: 0.9 } satisfies Transition,
-  island: { type: "spring", stiffness: 420, damping: 34 } satisfies Transition,
-  pill: { type: "spring", stiffness: 480, damping: 38, mass: 0.7 } satisfies Transition,
-  bounce: { type: "spring", stiffness: 260, damping: 18 } satisfies Transition,
-  gentle: { type: "spring", stiffness: 140, damping: 22 } satisfies Transition,
+  sheet: { type: "spring", stiffness: 440, damping: 34, mass: 0.72 } satisfies Transition,
+  island: { type: "spring", stiffness: 520, damping: 38, mass: 0.65 } satisfies Transition,
+  pill: { type: "spring", stiffness: 620, damping: 42, mass: 0.55 } satisfies Transition,
+  bounce: { type: "spring", stiffness: 380, damping: 24, mass: 0.65 } satisfies Transition,
+  gentle: { type: "spring", stiffness: 260, damping: 28, mass: 0.7 } satisfies Transition,
 } as const;
 
 export const reducedTransition: Transition = { duration: 0.18, ease: "easeOut" };

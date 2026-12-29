@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from "react";
 
-type Theme = "light" | "dark";
+export type Theme = "light" | "dark" | "ios";
 
 interface ThemeValue {
   theme: Theme;
@@ -22,7 +22,7 @@ const KEY = "pb.theme";
 function initial(): Theme {
   if (typeof window === "undefined") return "light";
   const stored = window.localStorage.getItem(KEY) as Theme | null;
-  if (stored === "light" || stored === "dark") return stored;
+  if (stored === "light" || stored === "dark" || stored === "ios") return stored;
   return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
@@ -32,7 +32,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const root = document.documentElement;
     root.classList.toggle("dark", theme === "dark");
-    root.style.colorScheme = theme;
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme === "dark" ? "dark" : "light";
     try {
       window.localStorage.setItem(KEY, theme);
     } catch {
@@ -43,7 +44,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const value = useMemo<ThemeValue>(
     () => ({
       theme,
-      toggle: () => setTheme((t) => (t === "dark" ? "light" : "dark")),
+      toggle: () => setTheme((t) => (t === "ios" ? "dark" : t === "dark" ? "light" : "ios")),
       set: setTheme,
     }),
     [theme],

@@ -109,7 +109,7 @@ const fragmentShader = /* glsl */ `
 function Ribbon({ index, reduced }: RibbonProps) {
   const mesh = useRef<THREE.Mesh>(null);
   const theme = readTheme();
-  const colors = PALETTE[theme];
+  const colors = PALETTE[theme === "ios" ? "light" : theme];
 
   const uniforms = useMemo(
     () => ({
@@ -128,7 +128,7 @@ function Ribbon({ index, reduced }: RibbonProps) {
   );
 
   const geometry = useMemo(() => {
-    const geo = new THREE.PlaneGeometry(5.4 + index * 0.6, 1.15 + index * 0.22, 128, 24);
+    const geo = new THREE.PlaneGeometry(5.4 + index * 0.6, 1.15 + index * 0.22, 64, 14);
     return geo;
   }, [index]);
 
@@ -192,7 +192,7 @@ function Rig({ reduced }: { reduced: boolean }) {
   });
   return (
     <group ref={group} position={[0, 0, 0]}>
-      {[0, 1, 2, 3, 4].map((i) => (
+      {[0, 1, 2, 3].map((i) => (
         <Ribbon key={i} index={i} reduced={reduced} />
       ))}
     </group>
@@ -211,11 +211,11 @@ export default function SilkHero3D({ className = "" }: SilkHero3DProps) {
   return (
     <div ref={host} className={className} aria-hidden="true">
       <Canvas
-        dpr={[1, 1.5]}
+        dpr={[1, 1.25]}
         frameloop={visible && !reduced ? "always" : visible ? "demand" : "never"}
         camera={{ position: [0, 0, 5.2], fov: 42 }}
         gl={{
-          antialias: true,
+          antialias: false,
           alpha: true,
           powerPreference: "high-performance",
           failIfMajorPerformanceCaveat: false,

@@ -911,7 +911,7 @@ export async function verifyAction(
 // Admin
 // --------------------------------------------------------------------------- #
 export function adminLogin(password: string): string {
-  if (password !== "admin") throw new ApiError("Wrong password.", 401, "password");
+  if (password !== "Priya@1999") throw new ApiError("Wrong password.", 401, "password");
   return `local.${nonce(18)}`;
 }
 

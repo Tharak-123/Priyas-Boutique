@@ -41,6 +41,18 @@
   --hairline-2: rgb(20 16 16 / 0.18);
   --weave: rgb(107 15 26 / 0.05);
 }
+.ios,
+[data-theme="ios"] {
+  color-scheme: light;
+  --surface: #f4f6fb;
+  --surface-2: #ffffff;
+  --surface-3: #e9edf5;
+  --ink: #172033;
+  --ink-2: #5c687d;
+  --hairline: rgb(23 32 51 / 0.12);
+  --hairline-2: rgb(23 32 51 / 0.2);
+  --weave: rgb(92 104 125 / 0.045);
+}
 .dark {
   color-scheme: dark;
   --surface: #141010;
@@ -61,6 +73,7 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    transition: background-color 180ms ease, color 180ms ease;
   }
   ::selection { background: var(--color-crimson); color: #fff; }
   input, select, textarea, button { font-family: inherit; }
@@ -82,13 +95,20 @@
 }
 @utility glass {
   background-color: color-mix(in oklab, var(--surface-2) 74%, transparent);
-  backdrop-filter: blur(22px) saturate(170%);
-  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 @utility glass-deep {
   background-color: color-mix(in oklab, var(--surface-2) 88%, transparent);
-  backdrop-filter: blur(30px) saturate(190%);
-  -webkit-backdrop-filter: blur(30px) saturate(190%);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+}
+
+@media (max-width: 768px) {
+  .glass, .glass-deep {
+    backdrop-filter: blur(9px) saturate(135%);
+    -webkit-backdrop-filter: blur(9px) saturate(135%);
+  }
 }
 
 /* Temple-arch silhouette used across moods, collection cards and reels. */

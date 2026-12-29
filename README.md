@@ -29,7 +29,7 @@ Logs: `.logs/uvicorn.log`, `.logs/vite.log`.
 | Swagger | http://localhost:8000/docs |
 | Order tracking (SSE) | http://localhost:5173/#/track/<ORDER_ID> |
 | Owner one-tap verify | http://localhost:5173/#/verify/<ORDER_ID>?token=<TOKEN> |
-| Admin console | http://localhost:5173/#/admin — password `admin` |
+| Admin console | http://localhost:5173/#/admin — password `Priya@1999` |
 
 Routing is hash-based (`#/track/...`), which is why the WhatsApp deep links the
 backend mints carry the fragment — they work on refresh and on a phone opened

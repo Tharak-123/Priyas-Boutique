@@ -50,7 +50,7 @@ class Settings(BaseSettings):
 
     # Auth & signing
     verification_secret: str = "change_me_32_characters_minimum_"
-    admin_password: str = "admin"
+    admin_password: str = "Priya@1999"
     jwt_secret: str = "change_me_jwt_signing_secret_too_"
     jwt_ttl: int = 43200  # 12 hours
 

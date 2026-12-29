@@ -144,7 +144,7 @@ function Shell() {
   return (
     <div className="flex min-h-screen flex-col bg-[#FAF6F0]">
       <DynamicIsland />
-      {!bare && <Header query={query} onQuery={setQuery} onVisitStore={openStore} />}
+      {!bare && <Header query={query} onQuery={setQuery} onVisitStore={openStore} solid={!isShowroom} />}
       <main>
         {!ready ? (
           <Boot />

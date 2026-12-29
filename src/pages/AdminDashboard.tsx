@@ -106,8 +106,8 @@ export function AdminDashboard() {
           </span>
           <h1 className="mt-4 font-display text-[26px] ink">Owner console</h1>
           <p className="mt-1 text-[12.5px] leading-relaxed ink-2">
-            Secured by <span className="font-mono">ADMIN_PASSWORD</span>. Demo password is{" "}
-            <span className="font-mono ink">admin</span>.
+            Secured by <span className="font-mono">ADMIN_PASSWORD</span>. Local password is{" "}
+            <span className="font-mono ink">Priya@1999</span>.
           </p>
           <input
             type="password"
