@@ -1,0 +1,74 @@
+name: Priya's Boutique CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  backend-validation:
+    name: Test & Validate Backend (FastAPI + SQLite)
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: ./backend
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Python Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Validate Database Schema & Catalog Seeding
+        run: |
+          python -c "from app.database import init_db; init_db()"
+          python seed.py
+        env:
+          DATABASE_URL: sqlite:///./test_boutique.db
+          MERCHANT_UPI_ID: priyasboutique@upi
+          MERCHANT_NAME: "Priya's Boutique"
+          OWNER_WHATSAPP_NUMBER: "919000000000"
+          VERIFICATION_SECRET: "ci_test_secret_32_characters_long_123"
+          ADMIN_PASSWORD: "admin"
+
+      - name: Syntax & Compilation Verification
+        run: |
+          python -m py_compile app/main.py app/models.py app/schemas.py app/services/*.py
+
+  frontend-validation:
+    name: Build & Type-Check Frontend (React + Vite + TS)
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: ./frontend
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: './frontend/package.json'
+
+      - name: Install Node Dependencies
+        run: npm install
+
+      - name: Verify TypeScript & Build Production Bundle
+        run: npm run build
+        env:
+          VITE_API_BASE_URL: https://api.example.com/api/v1
