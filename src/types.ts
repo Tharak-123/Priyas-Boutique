@@ -36,6 +36,9 @@ export interface Product {
   variants: Variant[];
   sizes: string[];
   images: string[];
+  /** Canonical primary asset and complete gallery; derived from images at the boundary. */
+  image?: string;
+  gallery?: string[];
   weave_macro_image: string;
   occasion: string;
   description: string;

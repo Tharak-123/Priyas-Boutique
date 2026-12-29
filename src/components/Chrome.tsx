@@ -50,7 +50,7 @@ export function Header({ query, onQuery, onVisitStore, solid = false }: { query:
           "pointer-events-auto mx-auto flex max-w-[92rem] items-center gap-2 rounded-full border px-3 py-2 transition-all duration-300 sm:gap-3 sm:px-4",
           solidHeader
             ? "glass-deep border-white/25 shadow-[0_18px_50px_-24px_rgba(20,16,16,0.55)] dark:border-white/12"
-            : "border-white/20 bg-white/10 backdrop-blur-xl",
+            : "border-[#2D1216]/10 bg-[#FDF9F0]/85 backdrop-blur-md",
         )}
       >
         <button onClick={() => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })} aria-label="Priya's Boutique home" className="shrink-0">
@@ -64,7 +64,7 @@ export function Header({ query, onQuery, onVisitStore, solid = false }: { query:
               onClick={() => jump(id)}
               className={cn(
                 "rounded-full px-3 py-2 text-[12.5px] font-medium transition-colors",
-                solidHeader ? "ink-2 hover:bg-black/5 hover:ink dark:hover:bg-white/8" : "text-white/85 hover:bg-white/15 hover:text-white",
+                solidHeader ? "ink-2 hover:bg-black/5 hover:ink dark:hover:bg-white/8" : "text-[#2D1216] hover:bg-[#2D1216]/5 hover:text-[#2D1216]",
               )}
             >
               {label}
@@ -78,12 +78,12 @@ export function Header({ query, onQuery, onVisitStore, solid = false }: { query:
             solidHeader ? "border hairline bg-white/70 dark:bg-black/30" : "border border-white/25 bg-white/12",
           )}
         >
-          <Search className={cn("h-3.5 w-3.5", solidHeader ? "ink-2" : "text-white/70")} strokeWidth={1.9} />
+          <Search className={cn("h-3.5 w-3.5", solidHeader ? "ink-2" : "text-[#2D1216]/70")} strokeWidth={1.9} />
           <input
             value={query}
             onChange={(e) => onQuery(e.target.value)}
             placeholder="Search silks…"
-            className={cn("w-32 bg-transparent text-[12.5px] outline-none 2xl:w-44", solidHeader ? "ink placeholder:ink-2" : "text-white placeholder:text-white/60")}
+            className={cn("w-32 bg-transparent text-[12.5px] outline-none 2xl:w-44", solidHeader ? "ink placeholder:ink-2" : "text-[#2D1216] placeholder:text-[#2D1216]/60")}
           />
         </label>
 
@@ -98,7 +98,7 @@ export function Header({ query, onQuery, onVisitStore, solid = false }: { query:
             Visit the Store
           </button>
 
-          <button onClick={() => jump("archive")} aria-label="Wishlist" className={cn("relative hidden h-9 w-9 place-items-center rounded-full transition-colors sm:grid", solidHeader ? "ink-2 hover:bg-black/5 hover:ink dark:hover:bg-white/10" : "text-white/85 hover:bg-white/15")}>
+          <button onClick={() => jump("archive")} aria-label="Wishlist" className={cn("relative hidden h-9 w-9 place-items-center rounded-full transition-colors sm:grid", solidHeader ? "ink-2 hover:bg-black/5 hover:ink dark:hover:bg-white/10" : "text-[#2D1216] hover:bg-[#2D1216]/5")}>
             <Heart className={cn("h-4 w-4", wishlist.count > 0 && (scrolled ? "fill-crimson text-crimson" : "fill-gold text-gold"))} strokeWidth={1.8} />
             {wishlist.count > 0 && (
               <span key={wishlist.count} className="count-flash num absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-gold px-1 text-[10px] font-bold text-crimson">
@@ -107,7 +107,7 @@ export function Header({ query, onQuery, onVisitStore, solid = false }: { query:
             )}
           </button>
 
-          <button data-cart-anchor onClick={() => setOpen(true)} aria-label={`Open bag, ${totals.count} items`} className={cn("relative grid h-9 w-9 place-items-center rounded-full transition-colors", solidHeader ? "ink-2 hover:bg-black/5 hover:ink dark:hover:bg-white/10" : "text-white/85 hover:bg-white/15")}>
+          <button data-cart-anchor onClick={() => setOpen(true)} aria-label={`Open bag, ${totals.count} items`} className={cn("relative grid h-9 w-9 place-items-center rounded-full transition-colors", solidHeader ? "ink-2 hover:bg-black/5 hover:ink dark:hover:bg-white/10" : "text-[#2D1216] hover:bg-[#2D1216]/5")}>
             <ShoppingBag className="h-4 w-4" strokeWidth={1.8} />
             {totals.count > 0 && (
               <span key={totals.count} className="count-flash num absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-gold px-1 text-[10px] font-bold text-crimson">
@@ -116,7 +116,7 @@ export function Header({ query, onQuery, onVisitStore, solid = false }: { query:
             )}
           </button>
 
-          <button onClick={toggle} aria-label={`Theme: ${theme === "ios" ? "iOS structured" : theme}`} title={`Theme: ${theme === "ios" ? "iOS structured" : theme}. Click to change`} className={cn("grid h-9 w-9 place-items-center rounded-full transition-colors", solidHeader ? "ink-2 hover:bg-black/5 hover:ink dark:hover:bg-white/10" : "text-white/85 hover:bg-white/15")}>
+          <button onClick={toggle} aria-label={`Theme: ${theme === "ios" ? "iOS structured" : theme}`} title={`Theme: ${theme === "ios" ? "iOS structured" : theme}. Click to change`} className={cn("grid h-9 w-9 place-items-center rounded-full transition-colors", solidHeader ? "ink-2 hover:bg-black/5 hover:ink dark:hover:bg-white/10" : "text-[#2D1216] hover:bg-[#2D1216]/5")}>
             <AnimatePresence mode="wait" initial={false}>
               <motion.span key={theme} initial={{ rotate: -80, opacity: 0, scale: 0.7 }} animate={{ rotate: 0, opacity: 1, scale: 1 }} exit={{ rotate: 80, opacity: 0, scale: 0.7 }} transition={{ duration: 0.2 }}>
                 {theme === "ios" ? <LayoutGrid className="h-4 w-4" strokeWidth={1.8} /> : theme === "dark" ? <Sun className="h-4 w-4" strokeWidth={1.8} /> : <Moon className="h-4 w-4" strokeWidth={1.8} />}
@@ -124,7 +124,7 @@ export function Header({ query, onQuery, onVisitStore, solid = false }: { query:
             </AnimatePresence>
           </button>
 
-          <button onClick={() => setMenu((v) => !v)} aria-label="Menu" className={cn("grid h-9 w-9 place-items-center rounded-full lg:hidden", solidHeader ? "ink hover:bg-black/5 dark:hover:bg-white/10" : "text-white hover:bg-white/15")}>
+          <button onClick={() => setMenu((v) => !v)} aria-label="Menu" className={cn("grid h-9 w-9 place-items-center rounded-full lg:hidden", solidHeader ? "ink hover:bg-black/5 dark:hover:bg-white/10" : "text-[#2D1216] hover:bg-[#2D1216]/5")}>
             {menu ? <X className="h-4 w-4" strokeWidth={2} /> : <Menu className="h-4 w-4" strokeWidth={2} />}
           </button>
         </div>

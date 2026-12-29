@@ -69,7 +69,20 @@ interface RawProduct extends Omit<Product, "variants" | "category"> {
   variants: Variant[];
 }
 
-export const SEED_PRODUCTS = fixture.products as unknown as RawProduct[];
+/** Keep identity and media together so no component can pair names and images by index. */
+export function normalizeProduct(raw: Product): Product {
+  const gallery = [...new Set([...(raw.images ?? []), raw.weave_macro_image].filter(Boolean))];
+  return {
+    ...raw,
+    images: gallery,
+    image: gallery[0] ?? "",
+    gallery,
+  };
+}
+
+export const SEED_PRODUCTS = (fixture.products as unknown as RawProduct[]).map((product) =>
+  normalizeProduct(product as unknown as Product),
+);
 export const WEAVE_PARTS = fixture.weave_parts as unknown as WeavePart[];
 export const EDITORIAL = fixture.editorial as unknown as Editorial;
 

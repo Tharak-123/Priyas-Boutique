@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Eye, Heart, MapPin, PackagePlus, X } from "lucide-react";
 import { cn } from "@/utils/cn";
@@ -170,6 +170,15 @@ export function RackDetailModal({
   const [qty, setQty] = useState(1);
   const [custom, setCustom] = useState<Customization>({});
   const [showAvail, setShowAvail] = useState(false);
+  const [activeImage, setActiveImage] = useState("");
+  const [lighting, setLighting] = useState<"daylight" | "temple">("daylight");
+
+  const closeModal = useCallback(() => {
+    setActiveImage("");
+    setLighting("daylight");
+    setShowAvail(false);
+    onClose();
+  }, [onClose]);
 
   useEffect(() => {
     if (!product) return;
@@ -177,12 +186,19 @@ export function RackDetailModal({
     setSize(product.sizes[0]);
     setQty(1);
     setShowAvail(false);
+    setActiveImage(product.images[0] ?? product.weave_macro_image);
+    setLighting("daylight");
     setCustom({ blouse_piece: product.includes_blouse_piece, fall_pico: false, measurements: null, gift_wrap: false });
   }, [product]);
 
   useEffect(() => {
+    if (!product) return;
+    setActiveImage(side === "front" ? product.images[0] ?? product.weave_macro_image : product.images[1] ?? product.weave_macro_image);
+  }, [product, side]);
+
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") closeModal();
       if (!productId) return;
       const i = railIds.indexOf(productId);
       if (e.key === "ArrowRight" && railIds[i + 1]) onNavigate(railIds[i + 1]);
@@ -190,7 +206,7 @@ export function RackDetailModal({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [productId, railIds, onClose, onNavigate]);
+  }, [productId, railIds, closeModal, onNavigate]);
 
   const step = (dir: number) => {
     if (!productId) return;
@@ -206,7 +222,7 @@ export function RackDetailModal({
           {/* blurred rail behind */}
           <motion.div
             className="absolute inset-0 bg-[#141010]/55 backdrop-blur-[6px]"
-            onClick={onClose}
+            onClick={closeModal}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -223,7 +239,7 @@ export function RackDetailModal({
             className="glass-deep relative flex max-h-[94vh] w-full max-w-4xl overflow-hidden rounded-t-[2rem] border hairline shadow-lift sm:rounded-[2rem]"
             style={{ perspective: 1400 }}
           >
-            <button onClick={onClose} aria-label="Close" className="absolute right-3 top-3 z-20 grid h-10 w-10 place-items-center rounded-full border hairline bg-white/70 text-[14px] ink-2 backdrop-blur transition-colors hover:bg-crimson hover:text-ivory dark:bg-black/40">
+            <button onClick={closeModal} aria-label="Close" className="absolute right-3 top-3 z-20 grid h-10 w-10 place-items-center rounded-full border hairline bg-white/70 text-[14px] ink-2 backdrop-blur transition-colors hover:bg-crimson hover:text-ivory dark:bg-black/40">
               <X className="h-4 w-4" strokeWidth={2} />
             </button>
 
@@ -252,8 +268,26 @@ export function RackDetailModal({
                   </div>
                 </div>
 
+                <div className="mb-1 flex items-center justify-between gap-3">
+                  <span className="eyebrow ink-2">Product eye view</span>
+                  <div className="flex rounded-full border hairline bg-white/60 p-1 dark:bg-black/30" aria-label="Lighting filter">
+                    {(["daylight", "temple"] as const).map((option) => (
+                      <button
+                        key={option}
+                        onClick={() => setLighting(option)}
+                        className={cn("rounded-full px-3 py-1.5 text-[10px] font-semibold capitalize", lighting === option ? "bg-crimson text-ivory dark:bg-gold dark:text-crimson" : "ink-2")}
+                      >
+                        {option === "temple" ? "Warm temple" : "Daylight"}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
                 <SilkLoupeImage
-                  src={side === "front" ? product.images[0] : product.images[1] ?? product.weave_macro_image}
+                  key={`${product.id}-${side}`}
+                  src={activeImage || product.images[0]}
+                  activeImage={activeImage}
+                  lighting={lighting}
                   macroSrc={product.weave_macro_image}
                   alt={`${product.name} — ${side}`}
                   zoom={2.5}
@@ -351,7 +385,7 @@ export function RackDetailModal({
                   </button>
                 </div>
 
-                <button onClick={() => { onClose(); setOpen(true); }} className="sr-only">
+                <button onClick={() => { closeModal(); setOpen(true); }} className="sr-only">
                   Open bag
                 </button>
               </div>

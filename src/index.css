@@ -204,7 +204,8 @@
 @keyframes sheen { from { background-position: 220% 0; } to { background-position: -220% 0; } }
 
 /* --------------------------------------------------------- living bits */
-.ticker-track { display: flex; width: max-content; animation: ticker 42s linear infinite; }
+.ticker-track { display: flex; width: max-content; animation: ticker 42s linear infinite; will-change: transform; }
+.ticker-track:hover { animation-play-state: paused; }
 @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .diya { animation: diya 3.4s ease-in-out infinite; transform-origin: center bottom; }
 @keyframes diya {

@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/utils/cn";
 
@@ -16,6 +16,8 @@ interface Props {
   macroSrc: string;
   alt: string;
   zoom?: number;
+  activeImage?: string;
+  lighting?: "daylight" | "temple";
   className?: string;
   /** Called with the failed URL if the CDN 404s so the parent can swap in a poster. */
   onError?: () => void;
@@ -23,11 +25,19 @@ interface Props {
 
 const LOUPE = 190;
 
-export function SilkLoupeImage({ src, macroSrc, alt, zoom = 2.6, className, onError }: Props) {
+export function SilkLoupeImage({ src, macroSrc, alt, zoom = 2.6, activeImage, lighting = "daylight", className, onError }: Props) {
   const frame = useRef<HTMLDivElement>(null);
   const [lens, setLens] = useState<{ x: number; y: number; bgX: string; bgY: string } | null>(null);
   const [broken, setBroken] = useState(false);
   const [loaded, setLoaded] = useState(false);
+
+  const displaySrc = activeImage || src;
+
+  useEffect(() => {
+    setLens(null);
+    setBroken(false);
+    setLoaded(false);
+  }, [displaySrc, macroSrc]);
 
   const move = useCallback(
     (clientX: number, clientY: number) => {
@@ -54,7 +64,8 @@ export function SilkLoupeImage({ src, macroSrc, alt, zoom = 2.6, className, onEr
     onError?.();
   };
 
-  const source = broken ? macroSrc : src;
+  const source = broken ? macroSrc : displaySrc;
+  const lightingFilter = lighting === "temple" ? "sepia(0.18) saturate(1.28) brightness(0.92) hue-rotate(-8deg)" : "none";
 
   return (
     <div
@@ -84,6 +95,7 @@ export function SilkLoupeImage({ src, macroSrc, alt, zoom = 2.6, className, onEr
           "absolute inset-0 h-full w-full object-cover transition-opacity duration-500",
           loaded ? "opacity-100" : "opacity-0",
         )}
+        style={{ filter: lightingFilter }}
       />
 
       {/* Grain veil so the loupe edge reads as glass, not a hard cutout */}
@@ -102,10 +114,11 @@ export function SilkLoupeImage({ src, macroSrc, alt, zoom = 2.6, className, onEr
             top: lens.y - LOUPE / 2,
             borderColor: "rgba(212,175,55,0.85)",
             boxShadow: "0 18px 40px -10px rgb(0 0 0 / 0.5), inset 0 0 0 6px rgb(255 255 255 / 0.12)",
-            backgroundImage: `url(${macroSrc || source})`,
+            backgroundImage: `url(${displaySrc || macroSrc || source})`,
             backgroundSize: `${zoom * 100}% ${zoom * 100}%`,
             backgroundPosition: `${lens.bgX}% ${lens.bgY}%`,
             backgroundRepeat: "no-repeat",
+            filter: lightingFilter,
           }}
         >
           <span className="absolute inset-x-0 -bottom-6 text-center font-mono text-[10px] text-gold">

@@ -1,7 +1,7 @@
 import { Suspense, lazy, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, ArrowUpRight, MapPin, ChevronRight } from "lucide-react";
-import { PALETTE, inr } from "@/data/catalog";
+import { inr } from "@/data/catalog";
 import { fadeUp, spring, staggerParent } from "@/utils/motion";
 import { useApp } from "@/context/App";
 import { WebGLErrorBoundary } from "@/components/WebGLErrorBoundary";
@@ -28,9 +28,9 @@ export function Hero() {
   if (!hero) return null;
 
   return (
-    <section id="hero" ref={ref} className="relative -mt-[76px] h-[100svh] min-h-[640px] overflow-hidden pt-[76px]">
+    <section id="hero" ref={ref} className="relative isolate -mt-[76px] h-[100svh] min-h-[640px] overflow-hidden bg-[#FDF9F0] pt-[76px]">
       {/* backdrop */}
-      <motion.div style={{ y: img }} className="absolute inset-0 -z-10 scale-110">
+      <motion.div style={{ y: img }} className="absolute inset-0 z-0 scale-110">
         {!failed ? (
           <img
             src={src}
@@ -39,16 +39,16 @@ export function Hero() {
             onError={() => setFailed(true)}
           />
         ) : (
-          <div className="h-full w-full" style={{ background: `radial-gradient(80% 60% at 50% 20%, ${PALETTE.crimson2}, ${PALETTE.crimson} 55%, #2a070e)` }}>
-            <span className="brocade absolute inset-0 opacity-30" />
+          <div className="h-full w-full" style={{ background: "radial-gradient(80% 60% at 50% 20%, #FFF8E8, #F1E2C2 55%, #D4AF37)" }}>
+            <span className="brocade absolute inset-0 opacity-20" />
           </div>
         )}
       </motion.div>
-      <motion.div style={{ opacity: shade }} className="absolute inset-0 -z-10 bg-gradient-to-b from-[#1a0509]/75 via-[#1a0509]/35 to-[#12040a]" />
-      <div className="weave-field pointer-events-none absolute inset-0 -z-10 opacity-[0.08]" />
+      <motion.div style={{ opacity: shade }} className="absolute inset-0 z-0 bg-gradient-to-b from-[#FDF9F0]/92 via-[#FDF9F0]/78 to-[#FDF9F0]/94" />
+      <div className="weave-field pointer-events-none absolute inset-0 z-0 opacity-[0.08]" />
 
       {/* living silk ribbon drifting over the showroom plate */}
-      <div className="pointer-events-none absolute inset-0 -z-10 opacity-70 mix-blend-screen">
+      <div className="pointer-events-none absolute inset-0 z-0 opacity-25 mix-blend-multiply">
         <WebGLErrorBoundary fallback={<SilkFallback caption="" />}>
           <Suspense fallback={null}>
             <SilkHero3D className="h-full w-full" />
@@ -57,22 +57,22 @@ export function Hero() {
       </div>
 
       {/* copy */}
-      <motion.div style={{ y: copy }} className="relative mx-auto flex h-full max-w-[100rem] flex-col justify-end px-4 pb-28 sm:px-8 lg:pb-32">
+      <motion.div style={{ y: copy }} className="relative z-10 mx-auto flex h-full max-w-[100rem] flex-col justify-end px-4 pb-28 sm:px-8 lg:pb-32">
         <motion.div variants={staggerParent} initial="hidden" animate="show" className="max-w-3xl">
-          <motion.span variants={fadeUp} className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.2em] text-white backdrop-blur-md">
+          <motion.span variants={fadeUp} className="inline-flex items-center gap-2 rounded-full border border-[#2D1216]/10 bg-[#FDF9F0]/75 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.2em] text-[#2D1216] backdrop-blur-md">
             <MapPin className="h-3.5 w-3.5 text-gold" strokeWidth={1.9} />
             {hero.location}
           </motion.span>
 
-          <motion.h1 variants={fadeUp} className="mt-6 font-display text-[clamp(3.1rem,10.5vw,9rem)] font-semibold leading-[0.9] tracking-[-0.025em] text-white">
+          <motion.h1 variants={fadeUp} className="mt-6 font-display text-[clamp(3.1rem,10.5vw,9rem)] font-semibold leading-[0.9] tracking-[-0.025em] text-[#2D1216]">
             Woven for
             <br />
-            the <span className="italic text-gold-soft">Divine.</span>
+            the <span className="italic text-[#9A6F1B]">Divine.</span>
           </motion.h1>
 
-          <motion.p variants={fadeUp} className="mt-6 max-w-xl text-[15.5px] leading-relaxed text-white/80 sm:text-[17px]">
+          <motion.p variants={fadeUp} className="mt-6 max-w-xl text-[15.5px] leading-relaxed text-[#2D1216] sm:text-[17px]">
             Temple looms, handwoven mulberry and real zari — kept the way they were made. Our heritage showroom in{" "}
-            <span className="font-medium text-white">{hero.location}</span> holds every bolt, and the same silk is
+            <span className="font-medium text-[#2D1216]">{hero.location}</span> holds every bolt, and the same silk is
             folded out for you here.
           </motion.p>
 

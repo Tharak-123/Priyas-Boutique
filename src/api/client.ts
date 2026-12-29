@@ -9,7 +9,7 @@
 
 import * as local from "./localServer";
 import { ApiError } from "./localServer";
-import { CONFIG } from "@/data/catalog";
+import { CONFIG, normalizeProduct } from "@/data/catalog";
 import type {
   Category,
   Coupon,
@@ -128,7 +128,7 @@ export async function getProducts(query: ProductQuery = {}): Promise<{ items: Pr
       const page = await request<{ items: Product[]; total: number; facets: Facets }>("/products", {
         query: { ...query, limit: query.limit ?? 100 },
       });
-      return { items: page.items, total: page.total, facets: page.facets };
+      return { items: page.items.map(normalizeProduct), total: page.total, facets: page.facets };
     },
     () => {
       let items = local.listProducts();
@@ -160,7 +160,7 @@ export async function getProducts(query: ProductQuery = {}): Promise<{ items: Pr
 }
 
 export const getProduct = (id: string) =>
-  either(() => request<Product>(`/products/${id}`), () => local.seedProduct(id));
+  either(async () => normalizeProduct(await request<Product>(`/products/${id}`)), () => local.seedProduct(id));
 
 export const getConfig = () =>
   either(
