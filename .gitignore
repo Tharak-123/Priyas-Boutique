@@ -54,3 +54,6 @@ Thumbs.db
 backend/.deps/
 .logs/
 *.local
+
+.vercel
+.env*
